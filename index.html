@@ -1,0 +1,1688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="description"
+        content="Entity3R: An End-to-End Entity-Aware Geometric Foundation Model.">
+  <meta name="keywords" content="Entity3R, EntityWorld, 3D entity segmentation, geometric foundation model">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Entity3R: An End-to-End Entity-Aware Geometric Foundation Model</title>
+  <link rel="icon" type="image/png" href="./static/images/favicon_logo.png?v=5">
+
+
+  <link rel="stylesheet" href="./static/css/bulma.min.css">
+  <link rel="stylesheet" href="./static/css/index.css?v=4">
+
+  <style>
+    .hero-body { padding-bottom: 0.5rem; }
+
+    .affiliations {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      column-gap: 2.6em;
+      row-gap: 0.35em;
+    }
+
+    .wordmark {
+      display: block;
+      width: min(680px, 96%);
+      height: auto;
+      margin: 0 auto 0.35rem;
+    }
+
+    .figure-caption {
+      margin-top: 0.75rem;
+      color: #4a4a4a;
+      font-size: 0.95rem;
+      line-height: 1.55;
+      text-align: justify;
+    }
+
+    .highlight-box {
+      background: #f8f9fa;
+      border-radius: 10px;
+      padding: 1.25rem 1.5rem;
+      margin-top: 1rem;
+    }
+
+    .highlight-box li { margin-bottom: 0.55rem; }
+
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin: 1.25rem 0 0.5rem;
+    }
+
+    @media (max-width: 768px) {
+      .stat-row { grid-template-columns: 1fr; }
+    }
+
+    .stat-card {
+      background: #f8f9fa;
+      border-radius: 10px;
+      padding: 1.1rem 1rem;
+      text-align: center;
+    }
+
+    .stat-card .stat-num {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: #3273dc;
+      line-height: 1.2;
+    }
+
+    .stat-card .stat-label {
+      margin-top: 0.35rem;
+      color: #4a4a4a;
+      font-size: 0.95rem;
+    }
+
+    .paper-fig {
+      width: 100%;
+      height: auto;
+      background: #fff;
+    }
+
+    .fig-card {
+      display: block;
+      margin: 0;
+      overflow: hidden;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 12px 36px rgba(70, 100, 170, 0.1);
+    }
+
+    .fig-card .paper-fig {
+      display: block;
+      box-shadow: none;
+    }
+
+    .pc-controls {
+      background: #f8f9fa;
+      padding: 1.25rem 1.5rem;
+      border-radius: 8px;
+      margin: 1rem 0 1.25rem;
+      text-align: center;
+    }
+
+    .pc-controls .field.is-grouped {
+      display: flex;
+      flex-wrap: nowrap;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pc-controls .field.is-grouped .control {
+      margin: 0;
+      flex: 0 0 auto;
+    }
+
+    .pc-controls .data-scene-btn {
+      height: 2.15em;
+      padding: 0 0.7em;
+      font-size: 0.88rem;
+      white-space: nowrap;
+    }
+
+    .data-sample-row {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: flex-start;
+      gap: 10px;
+      margin: 0.25rem 0 1rem;
+    }
+
+    .data-sample-hint {
+      margin: 0 0 0.75rem;
+      text-align: center;
+      color: #4a4a4a;
+      font-size: 0.95rem;
+    }
+
+    .pc-controls .data-sample-row {
+      margin: 0;
+    }
+
+    .data-sample-item {
+      flex: 1 1 0;
+      min-width: 0;
+      padding: 3px;
+      text-align: center;
+    }
+
+    .data-sample-frame {
+      display: block;
+      padding: 2px;
+      border: 2px solid transparent;
+      border-radius: 10px;
+    }
+
+    .data-sample-frame.is-selected {
+      border-color: #3273dc;
+    }
+
+    .data-sample-pick {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      border: 0;
+      border-radius: 6px;
+      background: #111;
+      cursor: pointer;
+    }
+
+    .data-sample-name {
+      margin: 0.45rem 0 0;
+      color: #363636;
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.2;
+      white-space: nowrap;
+      transform: scale(0.82);
+      transform-origin: top center;
+      pointer-events: none;
+    }
+
+    #reconstruction-hero {
+      max-width: 1228px;
+      margin: 0 auto;
+      padding: 1rem clamp(.5rem, 2vw, 1.5rem) 1.25rem;
+    }
+
+    .demo-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(.4rem, 1.5vw, 1.25rem);
+    }
+
+    .demo-row.navigation { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .demo-group + .demo-group { margin-top: 1.5rem; }
+    .demo-group h2 { text-align: center; margin-bottom: .65rem; }
+    .demo-row figure { margin: 0; min-width: 0; }
+    .demo-row video {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 10px;
+      background: #f6f7f9;
+    }
+    .demo-row figcaption { margin-top: .35rem; text-align: center; }
+
+    .mv-block {
+      width: 100%;
+      margin: 0;
+    }
+
+    .mv-layout {
+      display: flex;
+      align-items: stretch;
+      gap: 18px;
+    }
+
+    .mv-scenes {
+      flex: 1 1 25%;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .mv-main {
+      flex: 3 1 75%;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .mv-stage {
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      margin: 0 auto;
+      width: 100%;
+      min-height: 0;
+      padding: 10px;
+      border: 2px solid #fff;
+      border-radius: 10px;
+      background: #f3f3f3;
+      box-shadow: 0 0 4px rgba(0, 0, 0, 0.35);
+    }
+
+    #interactive {
+      position: relative;
+      width: 100%;
+      flex: 1 1 auto;
+      min-height: 240px;
+      margin: 0;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #111;
+    }
+
+    #interactive canvas,
+    #interactive #glfailed,
+    #interactive #loading {
+      display: block;
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+    }
+
+    #interactive #glfailed {
+      color: #f88;
+      background: #111;
+      display: none;
+      padding: 1rem;
+      z-index: 4;
+    }
+
+    #interactive #loading {
+      color: #111;
+      font-size: 1.4rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.82);
+      display: none;
+      z-index: 4;
+    }
+
+    #scene-load-progress {
+      position: absolute;
+      inset: 0 0 auto;
+      z-index: 5;
+      width: 100%;
+      height: 5px;
+      margin: 0;
+      border: 0;
+      accent-color: #7062d8;
+      pointer-events: none;
+    }
+
+    #scene-load-progress[value] {
+      --scene-progress-fill: linear-gradient(90deg, #4c8dea, #8a5fd1);
+      appearance: none;
+      background: #e3e8f5;
+      overflow: hidden;
+    }
+
+    #scene-load-progress[value]::-webkit-progress-bar {
+      background: #e3e8f5;
+    }
+
+    #scene-load-progress[value]::-webkit-progress-value {
+      background: var(--scene-progress-fill);
+      border-radius: 0 999px 999px 0;
+    }
+
+    #scene-load-progress[value]::-moz-progress-bar {
+      background: var(--scene-progress-fill);
+      border-radius: 0 999px 999px 0;
+    }
+
+    #input-video {
+      position: absolute;
+      z-index: 3;
+      top: 12px;
+      left: 12px;
+      width: 28%;
+      max-width: 280px;
+      border: 2px solid #fff;
+      border-radius: 6px;
+      box-shadow: 0 0 4px #888;
+      background: #000;
+    }
+
+    .mv-panel {
+      width: 100%;
+      margin: 0 0 6px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(150, 175, 220, 0.42);
+      border-radius: 8px;
+      padding: 10px 14px 8px;
+      color: #3d5680;
+      font-size: 15px;
+      line-height: 1.9;
+    }
+
+    .mv-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 14px;
+    }
+
+    .mv-label { font-weight: 700; }
+
+    .mv-end {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: #5c6b7a;
+    }
+
+    .mv-panel button {
+      background: #fff;
+      border: 1px solid #b8c6dc;
+      border-radius: 4px;
+      padding: 0 8px;
+      min-width: 52px;
+      height: 26px;
+      color: #222;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .mv-panel button.is-on { text-decoration: underline; }
+
+    .mv-panel input[type="range"] {
+      width: 120px;
+      accent-color: #2f6fed;
+      vertical-align: middle;
+    }
+
+    .mv-right {
+      margin-left: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .mv-play {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mv-play input[type="range"] {
+      width: 180px;
+    }
+
+    .mv-play #play-fps {
+      width: 90px;
+    }
+
+    .mv-play #play-fps-val {
+      min-width: 1.4em;
+      font-weight: 700;
+    }
+
+    .mv-note {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 6px 18px;
+      margin: 0 0 4px;
+      padding: 0;
+      color: #3d5680;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .mv-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .mv-mouse {
+      width: 15px;
+      height: 22px;
+      display: block;
+      flex: none;
+    }
+
+    .mv-wasd {
+      display: inline-grid;
+      grid-template-columns: repeat(3, 20px);
+      gap: 2px;
+    }
+
+    .mv-note kbd {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-sizing: border-box;
+      min-width: 20px;
+      height: 20px;
+      padding: 2px 5px;
+      border: 1px solid #b8c6dc;
+      border-bottom-width: 2px;
+      border-radius: 3px;
+      background: #fff;
+      color: #3d5680;
+      font-family: inherit;
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .mv-note kbd.mv-space {
+      min-width: 58px;
+      padding: 2px 10px;
+    }
+
+    .cmp-row {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 40px;
+      width: 100%;
+      margin: 8px auto 0;
+      flex: 0 0 auto;
+    }
+
+    .cmp-switch-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex: 0 0 auto;
+      margin-left: 28px;
+      margin-bottom: 22px;
+    }
+
+    .cmp-switch-hint {
+      margin: 0 0 6px;
+      color: #4a4a4a;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.2;
+      white-space: nowrap;
+      text-align: center;
+    }
+
+    .cmp-switch {
+      display: flex;
+      flex-direction: column;
+      flex: 0 0 auto;
+      border: 1px solid #b8c6dc;
+      border-radius: 6px;
+      overflow: hidden;
+      background: #fff;
+    }
+
+    .cmp-switch button {
+      border: 0;
+      background: transparent;
+      height: 28px;
+      padding: 0 10px;
+      color: #222;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .cmp-switch button + button { border-top: 1px solid #b8c6dc; }
+
+    .cmp-switch button.is-on {
+      background: #2f6fed;
+      color: #fff;
+    }
+
+    .cmp-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px 20px;
+      flex: 1 1 auto;
+      width: auto;
+      min-width: 0;
+      margin: 0;
+    }
+
+    .cmp-collabel {
+      text-align: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: #333;
+    }
+
+    .cmp-grid.cmp-single {
+      grid-template-columns: minmax(0, 1fr);
+      width: 42%;
+    }
+
+    .cmp-grid.cmp-single video + video,
+    .cmp-grid.cmp-single .cmp-collabel + .cmp-collabel { display: none; }
+
+    .cmp-grid video {
+      display: block;
+      width: 100%;
+      background: #000;
+      border: 2px solid #fff;
+      border-radius: 6px;
+      box-shadow: 0 0 4px #888;
+    }
+
+    .load {
+      display: grid;
+      flex: 1 0 auto;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-auto-rows: 1fr;
+      gap: 6px;
+      margin-top: 0;
+    }
+
+    .load img {
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      aspect-ratio: 7 / 5;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 3px solid #3cb371;
+      cursor: pointer;
+      background: #111;
+    }
+
+    .load img.is-static { border-color: #2f6fed; }
+
+    .load img.is-selected { outline: 2px solid #222; outline-offset: 2px; }
+
+    .scene-legend {
+      margin: 0 0 8px;
+      text-align: left;
+      color: #3a7d32;
+      font-size: 0.95rem;
+    }
+
+    .scene-legend .swatch {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      margin: 0 6px 0 14px;
+      vertical-align: -1px;
+      background: #3cb371;
+    }
+
+    .scene-legend .swatch.static { background: #2f6fed; }
+
+    .bibtex-card {
+      padding: 0.75rem 1rem 1rem;
+      border: 1px solid rgba(115, 145, 195, 0.38);
+      border-radius: 0.85rem;
+      background: rgba(247, 250, 255, 0.76);
+      box-shadow: 0 12px 32px rgba(70, 100, 170, 0.10);
+    }
+
+    .bibtex-toolbar {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 0.5rem;
+    }
+
+    .bibtex-copy {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.35rem 0.8rem;
+      border: 1px solid #afc4e3;
+      border-radius: 999px;
+      background: #f2f7ff;
+      color: #2156c4;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .bibtex-copy:hover {
+      background: #e4efff;
+    }
+
+    .bibtex-copy:focus-visible {
+      outline: 2px solid #2156c4;
+      outline-offset: 2px;
+    }
+
+    #bibtex .bibtex-card pre {
+      margin: 0;
+      padding: 0;
+      background: transparent;
+      color: #30425f;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .page-atmosphere .aurora,
+      .wordmark,
+      .publication-links .button,
+      .section.fx-reveal {
+        animation: none;
+        transition: none;
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+  </style>
+  <link rel="stylesheet" href="static/css/showcase.css?v=8">
+  <link rel="stylesheet" href="static/css/cinema.css?v=29">
+
+  <script defer src="./static/js/fontawesome.all.min.js"></script>
+</head>
+<body>
+<a class="skip" href="#reconstruction-hero">Skip to scenes</a>
+<main>
+<section class="motion" id="top" aria-labelledby="project-title">
+  <div id="hero-film">
+    <video class="motion-picture" muted playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
+    <video class="motion-picture" muted playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
+  </div>
+  <div class="motion-veil"></div>
+  <div class="motion-body wrap">
+    <div class="motion-copy">
+      <h1 id="project-title"><img src="static/images/logo.png?v=8" width="1160" height="345" alt="Entity3R"></h1>
+      <p class="paper-title">Entity3R: An End-to-End <span class="keep-together">Entity-Aware</span> Geometric Foundation Model</p>
+      <div class="project-meta"><div class="is-size-5 publication-authors">
+            <span class="author-block">
+              <a href="https://liujf1226.github.io/" target="_blank">Jinfeng Liu<sup>1,3</sup></a>,
+            </span>
+            <span class="author-block">
+              <a href="https://runsong123.github.io/" target="_blank">Runsong Zhu<sup>2,3</sup></a>,
+            </span>
+            <span class="author-block">
+              <a href="https://openreview.net/profile?id=~Wei_Yin2" target="_blank">Wei Yin<sup>3</sup></a>,
+            </span>
+            <span class="author-block">
+              <a href="https://xy-guo.github.io/" target="_blank">Xiaoyang Guo<sup>3</sup></a>,
+            </span>
+            <span class="author-block">
+              <a href="https://bbbbby-99.github.io/yanqibao.github.io/" target="_blank">Yanqi Bao<sup>3</sup></a>,
+            </span>
+            <span class="author-block">
+              <a href="https://openreview.net/profile?id=~Weiqiang_Ren2" target="_blank">Weiqiang Ren<sup>3</sup></a>,
+            </span>
+
+            <span class="author-block">
+              <a href="https://openreview.net/profile?id=~Qian_Zhang7" target="_blank">Qian Zhang<sup>3</sup></a>,
+            </span>
+            <span class="author-block">
+              <a href="https://openreview.net/profile?id=~Zhengqing_Chen1" target="_blank">Zhengqing Chen<sup>3*</sup></a>,
+            </span>
+            <span class="author-block">
+              <a href="https://www.danxurgb.net/" target="_blank">Dan Xu<sup>1*</sup></a>
+            </span>
+          </div>
+          <div class="is-size-5 publication-authors affiliations">
+            <span class="author-block"><sup>1</sup>HKUST</span>
+            <span class="author-block"><sup>2</sup>CUHK</span>
+            <span class="author-block"><sup>3</sup>Horizon Robotics</span>
+          </div>
+          <div class="is-size-6 publication-authors" style="margin-top: 0.35rem; color: #666;">
+            <span class="author-block"><sup>*</sup> Corresponding authors</span>
+          </div></div>
+
+      <div class="hero-links" role="group" aria-label="Project resources">
+        <a class="resource-pill" href=""><i class="fas fa-file-pdf" aria-hidden="true"></i> Paper</a>
+        <a class="resource-pill" href=""><i class="fab fa-github" aria-hidden="true"></i> Code (Coming Soon)</a>
+        <a class="resource-pill" href=""><i class="far fa-images" aria-hidden="true"></i> Datasets</a>
+      </div>
+      <ul class="institution-logos" aria-label="Author affiliations">
+        <li><img src="static/images/institutions/hkust.png" width="558" height="178" alt="The Hong Kong University of Science and Technology"></li>
+        <li><img src="static/images/institutions/cuhk.svg" width="560" height="100" alt="The Chinese University of Hong Kong"></li>
+        <li><img src="static/images/institutions/horizon.svg" width="238" height="82" alt="Horizon Robotics"></li>
+      </ul>
+    </div>
+  </div>
+  <div class="scene-switcher" role="group" aria-label="Background navigation scenes" hidden>
+    <button class="scene-arrow" type="button" data-step="-1" aria-label="Previous background scene" aria-controls="hero-film"><span aria-hidden="true">‹</span></button>
+    <div class="scene-stops"></div>
+    <button class="scene-arrow" type="button" data-step="1" aria-label="Next background scene" aria-controls="hero-film"><span aria-hidden="true">›</span></button>
+  </div>
+</section>
+<section class="theatre" id="reconstruction-hero" aria-labelledby="theatre-title">
+ <div class="wrap">
+  <header class="theatre-head">
+    <h2 id="theatre-title">Entity-aware Reconstruction Demos</h2>
+  </header>
+  <div class="film-pager" role="group" aria-label="Reconstruction videos" hidden>
+    <button type="button" data-film-step="-1" aria-label="Previous video" aria-controls="reconstruction-films">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m6-6-6 6 6 6"/></svg>
+    </button>
+    <span class="film-status" aria-live="polite" aria-atomic="true"><strong class="film-room">Meeting Room</strong><span class="film-count">1 / 2</span></span>
+    <button type="button" data-film-step="1" aria-label="Next video" aria-controls="reconstruction-films">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
+    </button>
+  </div>
+  <div class="reconstruction-films" id="reconstruction-films">
+    <figure class="screen" data-room="Meeting Room">
+      <video src="static/videos/meeting-room-rec.mp4" poster="static/images/showcase/meeting-room-rec-start.webp" aria-label="Meeting Room reconstruction" controls muted loop playsinline preload="metadata"></video>
+    </figure>
+    <figure class="screen" data-room="Living Room">
+      <video src="static/videos/living-room-rec.mp4?v=4" poster="static/images/showcase/living-room-rec-start.webp" aria-label="Living Room reconstruction" controls muted loop playsinline preload="metadata"></video>
+    </figure>
+    <button type="button" class="film-play" aria-label="Play reconstruction video" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5a1.5 1.5 0 0 1 2.3-1.27l13 8.5a1.5 1.5 0 0 1 0 2.54l-13 8.5A1.5 1.5 0 0 1 6 20.5Z" fill="currentColor"/></svg>
+    </button>
+  </div>
+ </div>
+</section>
+<script src="static/js/cinema.js?v=38" defer></script>
+<section class="section" id="pc-compare">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">Interactive Viewer</h2>
+    <p class="section-note">Choose a scene and explore the scene with your mouse and keyboard.</p>
+    <div class="mv-block">
+    <div class="mv-panel">
+      <div class="mv-row">
+        <span class="mv-label">Points:</span>
+        <button type="button" data-points="all">All</button>
+        <button type="button" data-points="past" class="is-on">Past</button>
+        <button type="button" data-points="current">Current</button>
+        <span class="mv-label">Point size:</span>
+        <input id="point-size" type="range" min="0.5" max="5" step="0.1" value="1.5">
+        <span class="mv-overlay mv-right">
+          <span class="mv-label">Overlay ratio:</span>
+          <span class="mv-end">RGB</span>
+          <input id="mask-mix" type="range" min="0" max="1" step="0.01" value="0.5">
+          <span class="mv-end">Mask</span>
+        </span>
+      </div>
+      <div class="mv-row">
+        <span class="mv-label">Cameras:</span>
+        <button type="button" id="cameras-hide">Hide</button>
+        <span class="mv-label">Cameras size:</span>
+        <input id="frusta-size" type="range" min="0.02" max="0.4" step="0.01" value="0.15">
+        <span class="mv-label">Orig. video:</span>
+        <button type="button" id="orig-video-toggle">Hide</button>
+      </div>
+      <div class="mv-row">
+        <span class="mv-play">
+          <span class="mv-label">Play:</span>
+          <input id="play-scrub" type="range" min="0" max="1" step="1" value="0">
+          <span class="mv-label">FPS:</span>
+          <input id="play-fps" type="range" min="1" max="12" step="1" value="5">
+          <span id="play-fps-val">5</span>
+        </span>
+        <span class="mv-right">
+          <span class="mv-label" id="refresh-hint">Click if stuck:</span>
+          <button type="button" id="reload-videos" aria-describedby="refresh-hint">Refresh</button>
+        </span>
+      </div>
+    </div>
+    <div class="mv-layout">
+    <div class="mv-scenes">
+    <p class="scene-legend"><span class="swatch"></span>Dynamic <span class="swatch static"></span>Static</p>
+    <div class="load">
+      <img alt="breakdance" class="is-selected"
+           data-scene="breakdance"
+           data-packv="7"
+           data-video="static/megaview/breakdance/input.mp4?v=3"
+           data-show_points="points"
+           data-other_points="points"
+           data-reveal="true"
+           data-other_frusta="true"
+           data-image="image"
+           data-other_image="image"
+           data-draw_frustum="true"
+           data-draw_path="false"
+           data-every_nth="1"
+           data-other_stride="1"
+           data-stride="1"
+           data-fps="5"
+           data-point_size="1.5"
+           data-other_point_size="1.5"
+           data-frustum_size="0.05"
+           data-mask_mix="0.5"
+           data-distance="1.0717"
+           data-rx="-0.006"
+           data-ry="-0.0862"
+           data-elevation="0.12"
+           data-pan-x="0"
+           data-pan-y="0"
+           data-fly-x="0.0647"
+           data-fly-y="0.0279"
+           data-fly-z="0.8539"
+           data-forward="0"
+           data-zoom="1"
+           data-cmp-left-depth="static/megaview/breakdance/iggt_depth.mp4?v=2"
+           data-cmp-left-mask="static/megaview/breakdance/iggt_mask.mp4?v=3"
+           data-cmp-left-label="IGGT4D"
+           data-cmp-right-depth="static/megaview/breakdance/ours_depth.mp4?v=3"
+           data-cmp-right-mask="static/megaview/breakdance/ours_mask.mp4?v=8"
+           data-cmp-right-label="Ours"
+           src="static/megaview/breakdance/thumb.png?v=1">
+      <img alt="horsejump-high"
+           data-scene="horsejump-high"
+           data-packv="4"
+           data-video="static/megaview/horsejump-high/input.mp4?v=6"
+           data-show_points="points"
+           data-other_points="points"
+           data-reveal="true"
+           data-other_frusta="true"
+           data-image="image"
+           data-other_image="image"
+           data-draw_frustum="true"
+           data-draw_path="false"
+           data-every_nth="1"
+           data-other_stride="1"
+           data-stride="1"
+           data-fps="5"
+           data-point_size="1.5"
+           data-other_point_size="1.5"
+           data-frustum_size="0.07"
+           data-mask_mix="0.5"
+           data-distance="1.4062"
+           data-rx="0.3136"
+           data-ry="-0.2577"
+           data-elevation="0.12"
+           data-pan-x="0"
+           data-pan-y="0"
+           data-fly-x="0.2336"
+           data-fly-y="0.0392"
+           data-fly-z="0.53"
+           data-forward="0"
+           data-zoom="1"
+           data-cmp-left-depth="static/megaview/horsejump-high/iggt_depth.mp4?v=5"
+           data-cmp-left-mask="static/megaview/horsejump-high/iggt_mask.mp4?v=5"
+           data-cmp-left-label="IGGT4D"
+           data-cmp-right-depth="static/megaview/horsejump-high/ours_depth.mp4?v=6"
+           data-cmp-right-mask="static/megaview/horsejump-high/ours_mask.mp4?v=6"
+           data-cmp-right-label="Ours"
+           src="static/megaview/horsejump-high/thumb.png?v=4">
+      <img alt="lady-running"
+           data-scene="lady-running"
+           data-packv="3"
+           data-video="static/megaview/lady-running/input.mp4?v=6"
+           data-show_points="points"
+           data-other_points="points"
+           data-reveal="true"
+           data-other_frusta="true"
+           data-image="image"
+           data-other_image="image"
+           data-draw_frustum="true"
+           data-draw_path="false"
+           data-every_nth="1"
+           data-other_stride="1"
+           data-stride="1"
+           data-fps="5"
+           data-point_size="1.5"
+           data-other_point_size="1.5"
+           data-frustum_size="0.07"
+           data-mask_mix="0.5"
+           data-distance="2.249"
+           data-rx="0.1669"
+           data-ry="0.144"
+           data-elevation="0.12"
+           data-pan-x="0"
+           data-pan-y="0"
+           data-fly-x="-0.5153"
+           data-fly-y="-0.0356"
+           data-fly-z="1.2637"
+           data-forward="0"
+           data-zoom="1"
+           data-cmp-left-depth="static/megaview/lady-running/iggt_depth.mp4?v=5"
+           data-cmp-left-mask="static/megaview/lady-running/iggt_mask.mp4?v=5"
+           data-cmp-left-label="IGGT4D"
+           data-cmp-right-depth="static/megaview/lady-running/ours_depth.mp4?v=6"
+           data-cmp-right-mask="static/megaview/lady-running/ours_mask.mp4?v=7"
+           data-cmp-right-label="Ours"
+           src="static/megaview/lady-running/thumb.png?v=2">
+      <img alt="stunt"
+           data-scene="stunt"
+           data-packv="1"
+           data-video="static/megaview/stunt/input.mp4?v=2"
+           data-show_points="points"
+           data-other_points="points"
+           data-reveal="true"
+           data-other_frusta="true"
+           data-image="image"
+           data-other_image="image"
+           data-draw_frustum="true"
+           data-draw_path="false"
+           data-every_nth="1"
+           data-other_stride="1"
+           data-stride="1"
+           data-fps="5"
+           data-point_size="1.5"
+           data-other_point_size="1.5"
+           data-frustum_size="0.06"
+           data-mask_mix="0.5"
+           data-distance="1.3343"
+           data-rx="0.2566"
+           data-ry="-0.3423"
+           data-elevation="0.12"
+           data-pan-x="0"
+           data-pan-y="0"
+           data-fly-x="0.4166"
+           data-fly-y="0.0789"
+           data-fly-z="0.6151"
+           data-forward="0"
+           data-zoom="1"
+           data-cmp-left-depth="static/megaview/stunt/iggt_depth.mp4?v=1"
+           data-cmp-left-mask="static/megaview/stunt/iggt_mask.mp4?v=1"
+           data-cmp-left-label="IGGT4D"
+           data-cmp-right-depth="static/megaview/stunt/ours_depth.mp4?v=2"
+           data-cmp-right-mask="static/megaview/stunt/ours_mask.mp4?v=2"
+           data-cmp-right-label="Ours"
+           src="static/megaview/stunt/thumb.png?v=1">
+      <img alt="lindy-hop"
+           data-scene="lindy-hop"
+           data-packv="2"
+           data-video="static/megaview/lindy-hop/input.mp4?v=2"
+           data-show_points="points"
+           data-other_points="points"
+           data-reveal="true"
+           data-other_frusta="true"
+           data-image="image"
+           data-other_image="image"
+           data-draw_frustum="true"
+           data-draw_path="false"
+           data-every_nth="1"
+           data-other_stride="1"
+           data-stride="1"
+           data-fps="5"
+           data-point_size="1.5"
+           data-other_point_size="1.5"
+           data-frustum_size="0.12"
+           data-mask_mix="0.5"
+           data-distance="2.1028"
+           data-rx="0.013"
+           data-ry="-0.1507"
+           data-elevation="0.12"
+           data-pan-x="0"
+           data-pan-y="0"
+           data-fly-x="-0.087"
+           data-fly-y="-0.1162"
+           data-fly-z="1.4185"
+           data-forward="0"
+           data-zoom="1"
+           data-cmp-left-depth="static/megaview/lindy-hop/iggt_depth.mp4?v=1"
+           data-cmp-left-mask="static/megaview/lindy-hop/iggt_mask.mp4?v=2"
+           data-cmp-left-label="IGGT4D"
+           data-cmp-right-depth="static/megaview/lindy-hop/ours_depth.mp4?v=2"
+           data-cmp-right-mask="static/megaview/lindy-hop/ours_mask.mp4?v=2"
+           data-cmp-right-label="Ours"
+           src="static/megaview/lindy-hop/thumb.png?v=1">
+      <img alt="car-roundabout"
+           data-scene="car-roundabout"
+           data-packv="4"
+           data-video="static/megaview/car-roundabout/input.mp4?v=2"
+           data-show_points="points"
+           data-other_points="points"
+           data-reveal="true"
+           data-other_frusta="true"
+           data-image="image"
+           data-other_image="image"
+           data-draw_frustum="true"
+           data-draw_path="false"
+           data-every_nth="1"
+           data-other_stride="1"
+           data-stride="1"
+           data-fps="5"
+           data-point_size="1.5"
+           data-other_point_size="1.5"
+           data-frustum_size="0.1"
+           data-mask_mix="0.5"
+           data-distance="2.0526"
+           data-rx="0.0609"
+           data-ry="-0.6412"
+           data-elevation="0.12"
+           data-pan-x="0"
+           data-pan-y="0"
+           data-fly-x="0.6619"
+           data-fly-y="-0.0519"
+           data-fly-z="1.1297"
+           data-forward="0"
+           data-zoom="1"
+           data-cmp-left-depth="static/megaview/car-roundabout/iggt_depth.mp4?v=1"
+           data-cmp-left-mask="static/megaview/car-roundabout/iggt_mask.mp4?v=1"
+           data-cmp-left-label="IGGT4D"
+           data-cmp-right-depth="static/megaview/car-roundabout/ours_depth.mp4?v=2"
+           data-cmp-right-mask="static/megaview/car-roundabout/ours_mask.mp4?v=4"
+           data-cmp-right-label="Ours"
+           src="static/megaview/car-roundabout/thumb.png?v=1">
+      <img alt="Waymo"
+           data-scene="waymo"
+           data-video="static/megaview/waymo/input.mp4?v=3"
+           data-show_points="points"
+           data-other_points="points"
+           data-reveal="true"
+           data-other_frusta="true"
+           data-image="image"
+           data-other_image="image"
+           data-draw_frustum="true"
+           data-draw_path="false"
+           data-every_nth="1"
+           data-other_stride="1"
+           data-stride="1"
+           data-fps="5"
+           data-point_size="1.5"
+           data-other_point_size="1.5"
+           data-frustum_size="0.09"
+           data-mask_mix="0.5"
+           data-distance="2.273"
+           data-rx="-0.0009"
+           data-ry="0.3551"
+           data-elevation="0.12"
+           data-pan-x="0"
+           data-pan-y="0"
+           data-fly-x="-0.0934"
+           data-fly-y="-0.1405"
+           data-fly-z="1.5091"
+           data-forward="0"
+           data-zoom="1"
+           data-cmp-left-depth="static/megaview/waymo/iggt_depth.mp4?v=3"
+           data-cmp-left-mask="static/megaview/waymo/iggt_mask.mp4?v=3"
+           data-cmp-left-label="IGGT4D"
+           data-cmp-right-depth="static/megaview/waymo/ours_depth.mp4?v=3"
+           data-cmp-right-mask="static/megaview/waymo/ours_mask.mp4?v=3"
+           data-cmp-right-label="Ours"
+           src="static/megaview/waymo/thumb.png">
+      <img alt="place-can-basket"
+           data-scene="place-can-basket"
+           data-packv="2"
+           data-video="static/megaview/place-can-basket/input.mp4?v=4"
+           data-show_points="points"
+           data-other_points="points"
+           data-reveal="true"
+           data-other_frusta="true"
+           data-image="image"
+           data-other_image="image"
+           data-draw_frustum="true"
+           data-draw_path="false"
+           data-every_nth="1"
+           data-other_stride="1"
+           data-stride="1"
+           data-fps="5"
+           data-point_size="1.5"
+           data-other_point_size="1.5"
+           data-frustum_size="0.04"
+           data-mask_mix="0.5"
+           data-distance="1.261"
+           data-rx="-0.2063"
+           data-ry="-0.072"
+           data-elevation="0.12"
+           data-pan-x="0"
+           data-pan-y="0"
+           data-fly-x="-0.0125"
+           data-fly-y="-0.0668"
+           data-fly-z="1.1698"
+           data-forward="0"
+           data-zoom="1"
+           data-cmp-left-depth="static/megaview/place-can-basket/iggt_depth.mp4?v=3"
+           data-cmp-left-mask="static/megaview/place-can-basket/iggt_mask.mp4?v=3"
+           data-cmp-left-label="IGGT4D"
+           data-cmp-right-depth="static/megaview/place-can-basket/ours_depth.mp4?v=3"
+           data-cmp-right-mask="static/megaview/place-can-basket/ours_mask.mp4?v=4"
+           data-cmp-right-label="Ours"
+           src="static/megaview/place-can-basket/thumb.png?v=1">
+      <img alt="bonn"
+           data-scene="bonn"
+           data-packv="1"
+           data-video="static/megaview/bonn/input.mp4?v=4"
+           data-show_points="points"
+           data-other_points="points"
+           data-reveal="true"
+           data-other_frusta="true"
+           data-image="image"
+           data-other_image="image"
+           data-draw_frustum="true"
+           data-draw_path="false"
+           data-every_nth="1"
+           data-other_stride="1"
+           data-stride="1"
+           data-fps="5"
+           data-point_size="1.5"
+           data-other_point_size="1.5"
+           data-frustum_size="0.08"
+           data-mask_mix="0.5"
+           data-distance="1.7055"
+           data-rx="0.2356"
+           data-ry="-0.536"
+           data-elevation="0.12"
+           data-pan-x="0"
+           data-pan-y="0"
+           data-fly-x="-0.0425"
+           data-fly-y="0.066"
+           data-fly-z="0.7934"
+           data-forward="0"
+           data-zoom="1"
+           data-cmp-left-depth="static/megaview/bonn/iggt_depth.mp4?v=3"
+           data-cmp-left-mask="static/megaview/bonn/iggt_mask.mp4?v=3"
+           data-cmp-left-label="IGGT4D"
+           data-cmp-right-depth="static/megaview/bonn/ours_depth.mp4?v=3"
+           data-cmp-right-mask="static/megaview/bonn/ours_mask.mp4?v=3"
+           data-cmp-right-label="Ours"
+           src="static/megaview/bonn/thumb.png?v=1">
+      <img alt="living-room" class="is-static"
+           data-scene="living-room"
+           data-video="static/megaview/living-room/input.mp4?v=2"
+           data-show_points="points"
+           data-other_points="points"
+           data-reveal="true"
+           data-other_frusta="true"
+           data-image="image"
+           data-other_image="image"
+           data-draw_frustum="true"
+           data-draw_path="false"
+           data-every_nth="1"
+           data-other_stride="1"
+           data-stride="1"
+           data-fps="2"
+           data-clip_fps="5"
+           data-point_size="1.5"
+           data-other_point_size="1.5"
+           data-frustum_size="0.07"
+           data-mask_mix="0.5"
+           data-distance="2.9997"
+           data-rx="0.5104"
+           data-ry="0.5181"
+           data-elevation="0.12"
+           data-pan-x="0"
+           data-pan-y="0"
+           data-fly-x="0.0802"
+           data-fly-y="-0.3184"
+           data-fly-z="0.5115"
+           data-forward="0"
+           data-zoom="1"
+           data-cmp-left-depth="static/megaview/living-room/iggt4d_depth.mp4?v=4"
+           data-cmp-left-mask="static/megaview/living-room/iggt4d_mask.mp4?v=2"
+           data-cmp-left-label="IGGT4D"
+           data-cmp-right-depth="static/megaview/living-room/depth.mp4?v=5"
+           data-cmp-right-mask="static/megaview/living-room/mask.mp4?v=2"
+           data-cmp-right-label="Ours"
+           src="static/megaview/living-room/thumb.png">
+      <img alt="bedroom" class="is-static"
+           data-scene="bedroom"
+           data-video="static/megaview/bedroom/input.mp4?v=5"
+           data-packv="2"
+           data-show_points="points"
+           data-other_points="points"
+           data-reveal="true"
+           data-other_frusta="true"
+           data-image="image"
+           data-other_image="image"
+           data-draw_frustum="true"
+           data-draw_path="false"
+           data-every_nth="1"
+           data-other_stride="1"
+           data-stride="1"
+           data-fps="2"
+           data-clip_fps="5"
+           data-point_size="1.5"
+           data-other_point_size="1.5"
+           data-frustum_size="0.1"
+           data-mask_mix="0.5"
+           data-distance="2.0275"
+           data-rx="0.2358"
+           data-ry="-0.3689"
+           data-elevation="0.12"
+           data-pan-x="0"
+           data-pan-y="0"
+           data-fly-x="0.2762"
+           data-fly-y="-0.19"
+           data-fly-z="0.4727"
+           data-forward="0"
+           data-zoom="1"
+           data-cmp-left-depth="static/megaview/bedroom/iggt4d_depth.mp4?v=3"
+           data-cmp-left-mask="static/megaview/bedroom/iggt4d_mask.mp4?v=3"
+           data-cmp-left-label="IGGT4D"
+           data-cmp-right-depth="static/megaview/bedroom/depth.mp4?v=6"
+           data-cmp-right-mask="static/megaview/bedroom/mask.mp4?v=6"
+           data-cmp-right-label="Ours"
+           src="static/megaview/bedroom/thumb.png?v=2">
+      <img alt="kitchen" class="is-static"
+           data-scene="kitchen"
+           data-video="static/megaview/kitchen/input.mp4?v=5"
+           data-packv="4"
+           data-show_points="points"
+           data-other_points="points"
+           data-reveal="true"
+           data-other_frusta="true"
+           data-image="image"
+           data-other_image="image"
+           data-draw_frustum="true"
+           data-draw_path="false"
+           data-every_nth="1"
+           data-other_stride="1"
+           data-stride="1"
+           data-fps="2"
+           data-clip_fps="5"
+           data-point_size="1.5"
+           data-other_point_size="1.5"
+           data-frustum_size="0.06"
+           data-mask_mix="0.5"
+           data-distance="1.7965"
+           data-rx="0.4783"
+           data-ry="0.1784"
+           data-elevation="0.12"
+           data-pan-x="0"
+           data-pan-y="0"
+           data-fly-x="0.3744"
+           data-fly-y="0.0371"
+           data-fly-z="0.9449"
+           data-forward="0"
+           data-zoom="1"
+           data-cmp-left-depth="static/megaview/kitchen/iggt4d_depth.mp4?v=6"
+           data-cmp-left-mask="static/megaview/kitchen/iggt4d_mask.mp4?v=6"
+           data-cmp-left-label="IGGT4D"
+           data-cmp-right-depth="static/megaview/kitchen/depth.mp4?v=5"
+           data-cmp-right-mask="static/megaview/kitchen/mask.mp4?v=6"
+           data-cmp-right-label="Ours"
+           src="static/megaview/kitchen/thumb.png?v=3">
+      <img alt="krustykrab" class="is-static"
+           data-scene="krustykrab"
+           data-video="static/megaview/krustykrab/input.mp4?v=1"
+           data-show_points="points"
+           data-other_points="points"
+           data-reveal="true"
+           data-other_frusta="true"
+           data-image="image"
+           data-other_image="image"
+           data-draw_frustum="true"
+           data-draw_path="false"
+           data-every_nth="1"
+           data-other_stride="1"
+           data-stride="1"
+           data-fps="5"
+           data-point_size="1.5"
+           data-other_point_size="1.5"
+           data-frustum_size="0.24"
+           data-mask_mix="0.5"
+           data-distance="0.4933"
+           data-rx="0.2963"
+           data-ry="0.4632"
+           data-elevation="0.12"
+           data-pan-x="0"
+           data-pan-y="0"
+           data-fly-x="0.0306"
+           data-fly-y="-0.0521"
+           data-fly-z="0.3666"
+           data-forward="0"
+           data-zoom="1"
+           data-cmp-left-depth="static/megaview/krustykrab/iggt_depth.mp4?v=1"
+           data-cmp-left-mask="static/megaview/krustykrab/iggt_mask.mp4?v=1"
+           data-cmp-left-label="IGGT4D"
+           data-cmp-right-depth="static/megaview/krustykrab/ours_depth.mp4?v=1"
+           data-cmp-right-mask="static/megaview/krustykrab/ours_mask.mp4?v=1"
+           data-cmp-right-label="Ours"
+           src="static/megaview/krustykrab/thumb.png">
+      <img alt="chop-suey" class="is-static"
+           data-scene="chop-suey"
+           data-video="static/megaview/chop-suey/input.mp4?v=1"
+           data-show_points="points"
+           data-other_points="points"
+           data-reveal="true"
+           data-other_frusta="true"
+           data-image="image"
+           data-other_image="image"
+           data-draw_frustum="true"
+           data-draw_path="false"
+           data-every_nth="1"
+           data-other_stride="1"
+           data-stride="1"
+           data-fps="5"
+           data-point_size="1.5"
+           data-other_point_size="1.5"
+           data-frustum_size="0.1"
+           data-mask_mix="0.5"
+           data-distance="1.3383"
+           data-rx="-0.1543"
+           data-ry="-0.2346"
+           data-elevation="0.12"
+           data-pan-x="0"
+           data-pan-y="0"
+           data-fly-x="-0.0897"
+           data-fly-y="0.0683"
+           data-fly-z="1.1198"
+           data-forward="0"
+           data-zoom="1"
+           data-cmp-left-depth="static/megaview/chop-suey/iggt_depth.mp4?v=1"
+           data-cmp-left-mask="static/megaview/chop-suey/iggt_mask.mp4?v=1"
+           data-cmp-left-label="IGGT4D"
+           data-cmp-right-depth="static/megaview/chop-suey/ours_depth.mp4?v=1"
+           data-cmp-right-mask="static/megaview/chop-suey/ours_mask.mp4?v=1"
+           data-cmp-right-label="Ours"
+           src="static/megaview/chop-suey/thumb.png">
+    </div>
+    </div>
+    <div class="mv-main">
+    <div class="mv-note">
+      <span class="mv-hint">
+        <svg class="mv-mouse" viewBox="0 0 32 48" aria-hidden="true">
+          <defs><clipPath id="mouse-look"><rect x="4" y="2" width="24" height="44" rx="12"/></clipPath></defs>
+          <g clip-path="url(#mouse-look)"><rect x="4" y="2" width="12" height="16" fill="currentColor"/></g>
+          <rect x="4" y="2" width="24" height="44" rx="12" fill="none" stroke="currentColor" stroke-width="2"/>
+          <path d="M16 2V18M4 18H28" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <rect x="13.5" y="7" width="5" height="8" rx="2.2" fill="#fff" stroke="currentColor" stroke-width="1.3"/>
+        </svg>
+        Look
+      </span>
+      <span class="mv-hint">
+        <svg class="mv-mouse" viewBox="0 0 32 48" aria-hidden="true">
+          <defs><clipPath id="mouse-pan"><rect x="4" y="2" width="24" height="44" rx="12"/></clipPath></defs>
+          <g clip-path="url(#mouse-pan)"><rect x="16" y="2" width="12" height="16" fill="currentColor"/></g>
+          <rect x="4" y="2" width="24" height="44" rx="12" fill="none" stroke="currentColor" stroke-width="2"/>
+          <path d="M16 2V18M4 18H28" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <rect x="13.5" y="7" width="5" height="8" rx="2.2" fill="#fff" stroke="currentColor" stroke-width="1.3"/>
+        </svg>
+        Pan
+      </span>
+      <span class="mv-hint">
+        <svg class="mv-mouse" viewBox="0 0 32 48" aria-hidden="true">
+          <rect x="4" y="2" width="24" height="44" rx="12" fill="#fff" stroke="currentColor" stroke-width="2"/>
+          <path d="M16 2V18M4 18H28" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <rect x="13.5" y="6" width="5" height="9" rx="2.2" fill="currentColor"/>
+        </svg>
+        Zoom
+      </span>
+      <span class="mv-hint">
+        <span class="mv-wasd" aria-hidden="true"><kbd>Q</kbd><kbd>W</kbd><kbd>E</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span>
+        Move
+      </span>
+      <span class="mv-hint">
+        <kbd class="mv-space">Space</kbd>
+        Play / Pause
+      </span>
+    </div>
+    <div class="mv-stage">
+    <div id="interactive">
+      <canvas id="megaview"></canvas>
+      <video id="input-video"
+             muted
+             playsinline
+             loop
+             preload="auto"></video>
+      <div id="glfailed">This demo needs WebGL2.</div>
+      <div id="loading" role="status">Loading...</div>
+      <progress id="scene-load-progress" aria-label="Point cloud scene loading" max="100" hidden></progress>
+    </div>
+    <div class="cmp-row">
+      <div class="cmp-switch-wrap">
+        <div class="cmp-switch-hint">Click to select</div>
+        <div class="cmp-switch">
+          <button type="button" data-cmp="depth">Depth</button>
+          <button type="button" data-cmp="mask" class="is-on">Mask</button>
+        </div>
+      </div>
+    <div class="cmp-grid">
+      <video muted loop playsinline></video>
+      <video muted loop playsinline></video>
+      <div class="cmp-collabel">IGGT4D</div>
+      <div class="cmp-collabel">Ours</div>
+    </div>
+    </div>
+    </div>
+    </div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="abstract" aria-labelledby="abstract-title">
+  <div class="container is-max-desktop">
+    <div class="fig-card">
+      <img class="paper-fig" src="static/images/teaser.jpg" alt="Entity3R teaser (Figure 1)">
+      <div class="abstract-copy">
+        <h2 class="title is-3" id="abstract-title">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>
+            Class-agnostic 3D entity understanding aims to recover open-world entity identities with basic scene geometry from multi-view images or videos.
+            Recent state-of-the-art methods built on instance-grounded geometric foundation models rely on hyperparameter-sensitive clustering to decode objects, which makes entity mask inference unreliable and costly.
+            They also inherit the low native resolution of geometry transformers, limiting fine-grained entity perception.
+            We present <b>Entity3R</b>, an end-to-end, entity-aware 3D/4D geometric foundation model.
+            Entity3R extracts high-resolution geometry-instance representations with a dual-branch backbone, and decodes 3D/4D-consistent entity masks through learnable global object queries that interact with frame-level instance features.
+            This design enables accurate and efficient 3D entity segmentation without post-hoc clustering.
+            We further introduce a training-free, chunk-wise decoding strategy that allows Entity3R to decode more entities than its query budget and to process longer input sequences.
+            To train Entity3R, we build <b>EntityWorld</b>, a large-scale corpus for joint geometry and instance learning, containing 360K sequences and 84.8M frames drawn from existing geometric datasets and newly collected photorealistic game data.
+            Entity masklets are generated at scale by an automatic annotation pipeline.
+            Trained on EntityWorld, Entity3R achieves state-of-the-art performance on both entity segmentation and geometric reconstruction benchmarks.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<section class="section" id="method">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">Method Overview</h2>
+    <div class="fig-card hover-lift">
+      <img class="paper-fig" src="static/images/overview.jpg" alt="Entity3R overview">
+    </div>
+    <p class="figure-caption">
+      <b>Overview of Entity3R.</b>
+      We achieve 3D class-agnostic entity understanding with geometric reconstruction in an end-to-end manner.
+      Fine-grained geometry-instance representation is first extracted from high-resolution inputs using a dual-branch backbone.
+      Then, the representation is fed into dense prediction heads for high-resolution depth and instance maps.
+      Learnable object queries are updated in the entity decoder by alternately attending to the cross-view consistent instance features, and are decoded into class-agnostic entity masklets.
+      We also propose a chunk-wise object decoding strategy as a memory-efficient plug-in for boosting inference scalability.
+    </p>
+  </div>
+</section>
+
+<section class="section" id="entityworld">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">EntityWorld Dataset</h2>
+    <div class="stat-row">
+      <div class="stat-card">
+        <div class="stat-num">84.8M</div>
+        <div class="stat-label">Annotated Frames</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">360K</div>
+        <div class="stat-label">Sequences</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">Open-domain</div>
+        <div class="stat-label">Indoor / Outdoor · Static / Dynamic · Real / Synthetic</div>
+      </div>
+    </div>
+    <div class="fig-card hover-lift" style="margin-top: 1.25rem;">
+      <img class="paper-fig" src="static/images/entityworld.jpg" alt="EntityWorld annotation pipeline and statistics">
+    </div>
+
+    <figure class="fig-card data-sample-card" aria-labelledby="data-samples-title">
+      <h3 class="title is-5" id="data-samples-title">Data Samples</h3>
+      <p class="data-sample-hint">Click an image to switch scenes.</p>
+      <div class="data-sample-row">
+        <div class="data-sample-item">
+          <div class="data-sample-frame is-selected" data-scene="dl3dv" onclick="loadDataSample('dl3dv')">
+            <img class="data-sample-pick" src="static/videos/datasample/thumbs/dl3dv.jpg?v=1" alt="DL3DV">
+          </div>
+          <p class="data-sample-name">DL3DV</p>
+        </div>
+        <div class="data-sample-item">
+          <div class="data-sample-frame" data-scene="dynamic_replica" onclick="loadDataSample('dynamic_replica')">
+            <img class="data-sample-pick" src="static/videos/datasample/thumbs/dynamic_replica.jpg?v=1" alt="Dynamic Replica">
+          </div>
+          <p class="data-sample-name">Dynamic Replica</p>
+        </div>
+        <div class="data-sample-item">
+          <div class="data-sample-frame" data-scene="waymo_5346_5366" onclick="loadDataSample('waymo_5346_5366')">
+            <img class="data-sample-pick" src="static/videos/datasample/thumbs/waymo_5346_5366.jpg?v=1" alt="Waymo">
+          </div>
+          <p class="data-sample-name">Waymo</p>
+        </div>
+        <div class="data-sample-item">
+          <div class="data-sample-frame" data-scene="likeadragon8_001" onclick="loadDataSample('likeadragon8_001')">
+            <img class="data-sample-pick" src="static/videos/datasample/thumbs/likeadragon8_001.jpg?v=1" alt="EntityWorld-Game">
+          </div>
+          <p class="data-sample-name">EntityWorld-Game</p>
+        </div>
+        <div class="data-sample-item">
+          <div class="data-sample-frame" data-scene="ff7remake" onclick="loadDataSample('ff7remake')">
+            <img class="data-sample-pick" src="static/videos/datasample/thumbs/ff7remake.jpg?v=1" alt="EntityWorld-Game">
+          </div>
+          <p class="data-sample-name">EntityWorld-Game</p>
+        </div>
+        <div class="data-sample-item">
+          <div class="data-sample-frame" data-scene="witcher3" onclick="loadDataSample('witcher3')">
+            <img class="data-sample-pick" src="static/videos/datasample/thumbs/witcher3.jpg?v=1" alt="EntityWorld-Game">
+          </div>
+          <p class="data-sample-name">EntityWorld-Game</p>
+        </div>
+      </div>
+      <video id="data-sample-video" src="static/videos/datasample/dl3dv.mp4"
+             controls autoplay muted loop playsinline preload="auto"></video>
+      <figcaption class="figure-caption">
+        From left to right: images, depths, and entity masklets.
+        Black regions in the depth map denote invalid depth.
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<!--
+<section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">Qualitative Results</h2>
+
+    <h3 class="title is-5">Entity Segmentation</h3>
+    <img class="paper-fig" src="static/images/teaser2.jpg" alt="Entity segmentation comparison">
+    <p class="figure-caption">
+      <b>Qualitative comparison of entity segmentation.</b>
+      Entity3R produces higher-quality entity masks than others, and our high-resolution (HR) design yields more accurate object boundaries.
+    </p>
+
+    <h3 class="title is-5" style="margin-top: 2rem;">Entity-colored Point Clouds</h3>
+    <img class="paper-fig" src="static/images/pc_vis.jpg" alt="Entity-colored point clouds">
+    <p class="figure-caption">
+      <b>Qualitative comparison of entity-colored point clouds.</b>
+      For each scene we show the reconstructed point cloud and the corresponding entity identities.
+      Compared with IGGT4D, Entity3R produces denser geometry with fewer holes and more accurate entity regions.
+    </p>
+  </div>
+</section>
+-->
+
+<!-- <section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">Highlights</h2>
+    <div class="highlight-box content">
+      <ul>
+        <li><b>End-to-end entity decoding</b> with learnable object queries — no clustering hyperparameters.</li>
+        <li><b>Dual-branch HR/LR design</b> for fine-grained entity perception while keeping geometry transformers efficient.</li>
+        <li><b>Training-free chunk-wise decoding</b> for longer sequences and more entities than the query budget.</li>
+        <li><b>EntityWorld</b>: ~84.8M frames / 360K sequences with cameras, depths, and class-agnostic entity masklets.</li>
+        <li><b>SOTA</b> on both entity segmentation and geometric reconstruction benchmarks.</li>
+      </ul>
+    </div>
+  </div>
+</section> -->
+
+<section class="section" id="bibtex">
+  <div class="container is-max-desktop content">
+    <h2 class="title is-3">BibTeX</h2>
+    <div class="bibtex-card">
+      <div class="bibtex-toolbar">
+        <button class="bibtex-copy" type="button" aria-controls="bibtex-entry">
+          <span class="fas fa-copy" aria-hidden="true"></span>
+          <span aria-live="polite">Copy</span>
+        </button>
+      </div>
+      <pre><code id="bibtex-entry">@inproceedings{entity3r2027,
+  title     = {Entity3R: An End-to-End Entity-Aware Geometric Foundation Model},
+  author    = {Jinfeng Liu and Runsong Zhu and Wei Yin and Xiaoyang Guo and Yanqi Bao and Weiqiang Ren and Qian Zhang and Zhengqing Chen and Dan Xu},
+  booktitle = {xxx},
+  year      = {2027}
+}</code></pre>
+    </div>
+  </div>
+</section>
+
+<script>
+  (() => {
+    const button = document.querySelector('.bibtex-copy');
+    const label = button.querySelector('[aria-live]');
+    const entry = document.getElementById('bibtex-entry');
+    let resetLabel;
+
+    button.addEventListener('click', async () => {
+      clearTimeout(resetLabel);
+      const citation = entry.textContent;
+      let copied = false;
+      try {
+        if (navigator.clipboard?.writeText) {
+          await navigator.clipboard.writeText(citation);
+          copied = true;
+        }
+      } catch {
+        // Fall back to the copy command if clipboard access is denied.
+      }
+
+      if (!copied) {
+        const field = document.createElement('textarea');
+        field.value = citation;
+        field.readOnly = true;
+        field.style.cssText = 'position:fixed;top:0;left:0;opacity:0;pointer-events:none';
+        document.body.appendChild(field);
+        try {
+          field.select();
+          copied = document.execCommand('copy');
+        } catch {
+          // Select the citation for manual copying if both methods fail.
+        } finally {
+          field.remove();
+          button.focus({preventScroll: true});
+        }
+      }
+
+      if (!copied) {
+        const range = document.createRange();
+        range.selectNodeContents(entry);
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+      }
+      label.textContent = copied ? 'Copied!' : 'Selected for copying';
+      resetLabel = setTimeout(() => { label.textContent = 'Copy'; }, 2200);
+    });
+  })();
+</script>
+
+<!--
+<section class="section" id="code">
+  <div class="container is-max-desktop content">
+    <h2 class="title is-3">Code &amp; Data</h2>
+    <p>
+      Code and EntityWorld release links will be added after the review period.
+      Local paper PDF:
+      <a href="./static/paper.pdf" target="_blank"><code>static/paper.pdf</code></a>.
+      Official figures live under
+      <a href="./static/images/"><code>static/images/</code></a>
+      (<code>teaser.pdf</code>, <code>overview.pdf</code>, <code>entityworld.pdf</code>, …).
+    </p>
+  </div>
+</section>
+-->
+
+</main>
+<footer class="footer">
+  <div class="container">
+    <div class="content has-text-centered">
+      <p>
+        Template adapted from <a href="https://github.com/nerfies/nerfies.github.io" target="_blank" rel="noopener noreferrer">Nerfies</a>.
+        Point viewer template adapted from <a href="https://haian-jin.github.io/ZipMap/" target="_blank" rel="noopener noreferrer">ZipMap</a>.
+      </p>
+    </div>
+  </div>
+</footer>
+
+<script src="static/js/megaview.js?v=61"></script>
+<script>
+  function loadDataSample(sceneName) {
+    var video = document.getElementById('data-sample-video');
+    if (video) {
+      video.src = 'static/videos/datasample/' + sceneName + '.mp4';
+      video.load();
+      video.play().catch(function () {});
+    }
+
+    document.querySelectorAll('.data-sample-frame').forEach(function (frame) {
+      frame.classList.toggle('is-selected', frame.getAttribute('data-scene') === sceneName);
+    });
+  }
+
+</script>
+
+</body>
+</html>
