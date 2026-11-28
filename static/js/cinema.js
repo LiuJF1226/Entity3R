@@ -6,8 +6,8 @@
   const film = $('#hero-film');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const scenes = [
-    {title:'Living Room', clip:'living-room-nav', version:'10'},
     {title:'Vintage House', clip:'vintage-house-nav', version:'11'},
+    {title:'Living Room', clip:'living-room-nav', version:'10'},
     {title:'City Street', clip:'waymo-nav', version:'6'}
   ];
   const bar = $('.scene-switcher'), stops = $('.scene-stops');

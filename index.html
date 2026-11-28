@@ -762,7 +762,7 @@
   </div>
  </div>
 </section>
-<script src="static/js/cinema.js?v=42" defer></script>
+<script src="static/js/cinema.js?v=43" defer></script>
 <section class="section" id="pc-compare">
   <div class="container is-max-desktop">
     <h2 class="title is-3">Interactive Viewer</h2>
@@ -1485,25 +1485,7 @@
       <p class="data-sample-hint">Click an image to switch scenes.</p>
       <div class="data-sample-row">
         <div class="data-sample-item">
-          <div class="data-sample-frame is-selected" data-scene="dl3dv" onclick="loadDataSample('dl3dv')">
-            <img class="data-sample-pick" src="static/videos/datasample/thumbs/dl3dv.jpg?v=1" alt="DL3DV">
-          </div>
-          <p class="data-sample-name">DL3DV</p>
-        </div>
-        <div class="data-sample-item">
-          <div class="data-sample-frame" data-scene="dynamic_replica" onclick="loadDataSample('dynamic_replica')">
-            <img class="data-sample-pick" src="static/videos/datasample/thumbs/dynamic_replica.jpg?v=1" alt="Dynamic Replica">
-          </div>
-          <p class="data-sample-name">Dynamic Replica</p>
-        </div>
-        <div class="data-sample-item">
-          <div class="data-sample-frame" data-scene="waymo_5346_5366" onclick="loadDataSample('waymo_5346_5366')">
-            <img class="data-sample-pick" src="static/videos/datasample/thumbs/waymo_5346_5366.jpg?v=1" alt="Waymo">
-          </div>
-          <p class="data-sample-name">Waymo</p>
-        </div>
-        <div class="data-sample-item">
-          <div class="data-sample-frame" data-scene="likeadragon8_001" onclick="loadDataSample('likeadragon8_001')">
+          <div class="data-sample-frame is-selected" data-scene="likeadragon8_001" onclick="loadDataSample('likeadragon8_001')">
             <img class="data-sample-pick" src="static/videos/datasample/thumbs/likeadragon8_001.jpg?v=1" alt="EntityWorld-Game">
           </div>
           <p class="data-sample-name">EntityWorld-Game</p>
@@ -1520,8 +1502,26 @@
           </div>
           <p class="data-sample-name">EntityWorld-Game</p>
         </div>
+        <div class="data-sample-item">
+          <div class="data-sample-frame" data-scene="dl3dv" onclick="loadDataSample('dl3dv')">
+            <img class="data-sample-pick" src="static/videos/datasample/thumbs/dl3dv.jpg?v=1" alt="DL3DV">
+          </div>
+          <p class="data-sample-name">DL3DV</p>
+        </div>
+        <div class="data-sample-item">
+          <div class="data-sample-frame" data-scene="dynamic_replica" onclick="loadDataSample('dynamic_replica')">
+            <img class="data-sample-pick" src="static/videos/datasample/thumbs/dynamic_replica.jpg?v=1" alt="Dynamic Replica">
+          </div>
+          <p class="data-sample-name">Dynamic Replica</p>
+        </div>
+        <div class="data-sample-item">
+          <div class="data-sample-frame" data-scene="waymo_5346_5366" onclick="loadDataSample('waymo_5346_5366')">
+            <img class="data-sample-pick" src="static/videos/datasample/thumbs/waymo_5346_5366.jpg?v=1" alt="Waymo">
+          </div>
+          <p class="data-sample-name">Waymo</p>
+        </div>
       </div>
-      <video id="data-sample-video" src="static/videos/datasample/dl3dv.mp4"
+      <video id="data-sample-video" src="static/videos/datasample/likeadragon8_001.mp4"
              controls autoplay muted loop playsinline preload="auto"></video>
       <figcaption class="figure-caption">
         From left to right: images, depths, and entity masklets.
