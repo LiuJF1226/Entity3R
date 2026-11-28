@@ -1215,6 +1215,33 @@ const colors = {}; resetState(colors, parameterSpec.colors);
 let data = false;
 let frame_time = Date.now();
 let scrubbing = false;
+let stageVisible = false;
+const viewerVisible = () => stageVisible && !document.hidden;
+
+function observeViewer(stage) {
+ function syncVisibility() {
+  frame_time = Date.now();
+  if (viewerVisible()) syncInputVideo();
+  else document.querySelectorAll(viewerVideos).forEach(video => video.pause());
+ }
+ function setVisible(value) {
+  if (stageVisible === value) return;
+  stageVisible = value;
+  syncVisibility();
+ }
+ if ('IntersectionObserver' in window) {
+  new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting)).observe(stage);
+ } else {
+  const check = () => {
+   const r = stage.getBoundingClientRect();
+   setVisible(r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth);
+  };
+  window.addEventListener('scroll', check, {passive:true});
+  window.addEventListener('resize', check);
+  check();
+ }
+ document.addEventListener('visibilitychange', syncVisibility);
+}
 
 function syncScrub(force) {
  const el = document.getElementById('play-scrub');
@@ -1323,6 +1350,7 @@ function seekableAt(video, time) {
 }
 
 function pullVideo(video) {
+ if (!viewerVisible()) { video.pause(); return; }
  if (!video.getAttribute('src') || remaining_to_load > 0 || sceneLoadFailed ||
      !data || !data.poses || !data.poses.length) return;
  const clock = videoClocks.get(video) || resetVideoClock(video);
@@ -1426,6 +1454,7 @@ function tick() {
  const now = Date.now();
  const dt = Math.min(0.05, (now - lastFlyTime) / 1000);
  lastFlyTime = now;
+ if (!viewerVisible()) return;
  if (remaining_to_load > 0) {
  return;
  }
@@ -1610,6 +1639,7 @@ async function init() {
  initPrograms(v, f, programs);
  initBuffers(buffers);
  addHandlers(canvas);
+ observeViewer(canvas.closest('.mv-stage'));
  dirty = true;
  window.addEventListener('resize', resize);
  if (window.ResizeObserver) {

@@ -12,7 +12,8 @@
   ];
   const bar = $('.scene-switcher'), stops = $('.scene-stops');
   let [current, next] = film.querySelectorAll('video');
-  let active = 0, wanted = 0, visible = true, fading = false, tick = 0;
+  let active = 0, wanted = 0, visible = false, fading = false, tick = 0;
+  let dissolve = null;
   const fadeMs = 360;
   const tabs = scenes.map(({title}, i) => {
     const button = document.createElement('button');
@@ -39,6 +40,10 @@
     if (allowed() && video.paused && !video.ended) video.play().catch(() => {});
   }
   function sync() {
+    if (dissolve) {
+      if (visible && !document.hidden) dissolve.play();
+      else dissolve.pause();
+    }
     if (!allowed()) { current.pause(); next.pause(); return; }
     play(current);
     if (wanted !== active || fading) play(next);
@@ -63,7 +68,7 @@
     reveal();
   }
   function reveal() {
-    if (fading || wanted === active || Number(next.dataset.scene) !== wanted ||
+    if (!visible || document.hidden || fading || wanted === active || Number(next.dataset.scene) !== wanted ||
         next.readyState < HTMLMediaElement.HAVE_CURRENT_DATA || (allowed() && next.paused)) return;
     const showing = wanted;
     fading = true;
@@ -72,7 +77,9 @@
     const animation = next.animate([{opacity:0}, {opacity:1}], {
       duration:reduce.matches ? 0 : fadeMs, easing:'ease-in-out', fill:'forwards'
     });
+    dissolve = animation;
     animation.finished.then(() => {
+      dissolve = null;
       current.pause();
       current.classList.remove('is-current');
       next.classList.add('is-current');
@@ -107,7 +114,19 @@
   });
   reduce.addEventListener('change',sync);
   if ('IntersectionObserver' in window) {
-    new IntersectionObserver(([entry]) => {visible=entry.isIntersecting;sync()}).observe($('.motion'));
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    }, {threshold: 0}).observe(film);
+  } else {
+    const checkFilm = () => {
+      const rect = film.getBoundingClientRect();
+      visible = rect.bottom > 0 && rect.top < innerHeight && rect.right > 0 && rect.left < innerWidth;
+      sync();
+    };
+    window.addEventListener('scroll', checkFilm, {passive:true});
+    window.addEventListener('resize', checkFilm);
+    checkFilm();
   }
   document.addEventListener('visibilitychange',sync);
   window.addEventListener('pageshow',sync);
@@ -153,7 +172,22 @@
     count.textContent = (index + 1) + ' / ' + reconFilms.length;
     syncPlayButton();
   }
+  let filmsVisible = false;
+  function autoPlayFilm() {
+    if (filmsVisible && !document.hidden && !reduce.matches && !navigator.connection?.saveData) playActiveFilm();
+  }
   showFilm(0);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) {
+        filmsVisible = false;
+        activeVideo().pause();
+      } else if (!filmsVisible && entry.intersectionRatio >= 0.15) {
+        filmsVisible = true;
+        autoPlayFilm();
+      }
+    }, {threshold: [0, 0.15]}).observe($('#reconstruction-films'));
+  }
   pager.hidden = reconFilms.length < 2;
   pager.addEventListener('click', event => {
     const button = event.target.closest('button[data-film-step]');
@@ -164,7 +198,8 @@
     showFilm((showing + Number(button.dataset.filmStep) + reconFilms.length) % reconFilms.length);
     const video = reconFilms[showing].querySelector('video');
     video.currentTime = 0;
-    if (wasPlaying) video.play().catch(() => {});
+    if (wasPlaying) playActiveFilm();
+    else autoPlayFilm();
   });
 })();
 
