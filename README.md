@@ -30,12 +30,13 @@
 
 ## Demo
 
-Watch the reconstruction videos and try the interactive viewer on the [project page](https://liujf1226.github.io/Entity3R/).
+Watch the demo videos and try the interactive viewer on the [project page](https://liujf1226.github.io/Entity3R/).
 
 ## TODO
 
-- [x] Release the project page and interactive demos.
+- [x] Release the paper and project page .
 - [ ] Release the code.
+- [ ] Release EntityWorld datasets.
 
 ## Abstract
 
