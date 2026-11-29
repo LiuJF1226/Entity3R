@@ -23,7 +23,7 @@
 
 <p align="center">
   <a href="https://liujf1226.github.io/Entity3R/"><img alt="Project Page" src="https://img.shields.io/badge/Project-Page-2e7d32"></a>
-  <a href="https://liujf1226.github.io/Entity3R/#pc-compare"><img alt="Interactive Viewer" src="https://img.shields.io/badge/Interactive-Viewer-2869a8"></a>
+  <a href="https://liujf1226.github.io/Entity3R/#interactive-viewer"><img alt="Interactive Viewer" src="https://img.shields.io/badge/Interactive-Viewer-2869a8"></a>
 </p>
 
 ![Entity3R teaser](docs/images/teaser.jpg)
