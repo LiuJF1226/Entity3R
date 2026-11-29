@@ -71,7 +71,7 @@ a {color:var(--accent)}
 .section,.teaser {padding:clamp(24px,3.4vw,48px) var(--gutter);border-bottom:1px solid var(--rule)}
 .section .title.is-3 {font-size:clamp(1.65rem,2.6vw,2.4rem);letter-spacing:-.045em;color:var(--ink);margin-bottom:.75rem}
 .section-note {color:var(--muted);margin-bottom:1rem}
-#pc-compare .eyebrow {margin-bottom:.45rem}
+#interactive-viewer .eyebrow {margin-bottom:.45rem}
 .section > .container.is-max-desktop,.teaser > .container.is-max-desktop {width:100%;max-width:var(--article-width)}
 .mv-stage,.mv-panel,.pc-controls,.fig-card,.stat-card {border:1px solid var(--rule);background:#fff;box-shadow:none}
 @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {

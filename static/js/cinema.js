@@ -204,11 +204,16 @@
 })();
 
 (() => {
+  function normalizeViewerLink() {
+    if (location.hash === '#pc-compare') history.replaceState(history.state, '', '#interactive-viewer');
+  }
+  normalizeViewerLink();
+  window.addEventListener('hashchange', normalizeViewerLink);
   const targets = document.querySelectorAll([
     '.theatre-head', '.film-pager', '.reconstruction-films',
     'main > .section > .container > :not(.mv-block)',
-    '#pc-compare .mv-panel', '#pc-compare .mv-layout', '#pc-compare .mv-note',
-    '#pc-compare .cmp-row'
+    '#interactive-viewer .mv-panel', '#interactive-viewer .mv-layout', '#interactive-viewer .mv-note',
+    '#interactive-viewer .cmp-row'
   ].join(','));
   const native = CSS.supports('animation-timeline: view()') &&
     CSS.supports('animation-range: entry 0px entry 28vh');
