@@ -22,23 +22,23 @@
   <a href="https://liujf1226.github.io/Entity3R/#pc-compare"><img alt="Interactive Viewer" src="https://img.shields.io/badge/Interactive-Viewer-2869a8"></a>
 </p>
 
+![Entity3R teaser](docs/images/teaser.jpg)
+
 ## Demo
 
-Explore the [reconstruction videos](https://liujf1226.github.io/Entity3R/#reconstruction-hero) or compare predictions across scenes in the [interactive viewer](https://liujf1226.github.io/Entity3R/#pc-compare).
+Watch the reconstruction videos and try the interactive viewer on the [project page](https://liujf1226.github.io/Entity3R/).
+
+## TODO
+
+- [x] Release the project page and interactive demos.
+- [ ] Release the code.
 
 ## Abstract
 
 Class-agnostic 3D entity understanding aims to recover open-world entity identities with basic scene geometry from multi-view images or videos. Recent state-of-the-art methods built on instance-grounded geometric foundation models rely on hyperparameter-sensitive clustering to decode objects, which makes entity mask inference unreliable and costly. They also inherit the low native resolution of geometry transformers, limiting fine-grained entity perception. We present **Entity3R**, an end-to-end, entity-aware 3D/4D geometric foundation model. Entity3R extracts high-resolution geometry-instance representations with a dual-branch backbone, and decodes 3D/4D-consistent entity masks through learnable global object queries that interact with frame-level instance features. This design enables accurate and efficient 3D entity segmentation without post-hoc clustering. We further introduce a training-free, chunk-wise decoding strategy that allows Entity3R to decode more entities than its query budget and to process longer input sequences. To train Entity3R, we build **EntityWorld**, a large-scale corpus for joint geometry and instance learning, containing 360K sequences and 84.8M frames drawn from existing geometric datasets and newly collected photorealistic game data. Entity masklets are generated at scale by an automatic annotation pipeline. Trained on EntityWorld, Entity3R achieves state-of-the-art performance on both entity segmentation and geometric reconstruction benchmarks.
-
-![Entity3R teaser](docs/images/teaser.jpg)
 
 ## Method Overview
 
 ![Entity3R architecture: dual-branch backbone, dense prediction heads, and query-based entity decoder](docs/images/overview.jpg)
 
 **Overview of Entity3R.** We achieve 3D class-agnostic entity understanding with geometric reconstruction in an end-to-end manner. Fine-grained geometry-instance representation is first extracted from high-resolution inputs using a dual-branch backbone. Then, the representation is fed into dense prediction heads for high-resolution depth and instance maps. Learnable object queries are updated in the entity decoder by alternately attending to the cross-view consistent instance features, and are decoded into class-agnostic entity masklets. We also propose a chunk-wise object decoding strategy as a memory-efficient plug-in for boosting inference scalability.
-
-## TODO
-
-- [x] Release the project page and interactive demos.
-- [ ] Release the code.
