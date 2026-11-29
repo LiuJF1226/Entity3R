@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/images/entity3r-logo.png" alt="Entity3R" width="420">
+</p>
+
 <h1 align="center">Entity3R: An End-to-End Entity-Aware Geometric Foundation Model</h1>
 
 <p align="center">
