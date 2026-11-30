@@ -7,7 +7,7 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const scenes = [
     {title:'Living Room', clip:'living-room-nav', version:'11'},
-    {title:'Vintage House', clip:'vintage-house-nav', version:'11'},
+    {title:'Vintage House', clip:'vintage-house-nav', version:'12'},
     {title:'City Street', clip:'waymo-nav', version:'6'}
   ];
   const bar = $('.scene-switcher'), stops = $('.scene-stops');
