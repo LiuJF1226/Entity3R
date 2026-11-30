@@ -23,6 +23,7 @@
 
 <p align="center">
   <a href="https://liujf1226.github.io/Entity3R/"><img alt="Project Page" src="https://img.shields.io/badge/Project-Page-2e7d32"></a>
+  <a href="https://arxiv.org/abs/2611.35909"><img alt="arXiv Paper" src="https://img.shields.io/badge/arXiv-2611.35909-b31b1b"></a>
   <a href="https://liujf1226.github.io/Entity3R/#interactive-viewer"><img alt="Interactive Viewer" src="https://img.shields.io/badge/Interactive-Viewer-2869a8"></a>
 </p>
 
