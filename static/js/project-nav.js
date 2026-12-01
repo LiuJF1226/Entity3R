@@ -2,23 +2,24 @@
 (() => {
   const root = document.documentElement;
   const viewer = 'interactive-viewer';
-  function route() {
-    if (location.hash === '#pc-compare') history.replaceState(history.state, '', '#' + viewer);
-    const hash = location.hash.slice(1);
-    if ([viewer, 'viewer-controls', 'interactive'].includes(hash)) return {view:viewer, anchor:hash};
-    const gallery = ['dataset', 'rgb-preview', 'samples', 'overview', 'data-composition', 'dataset-bibtex'].includes(hash) || hash.startsWith('dataset/');
-    const scene = hash.startsWith('dataset/') ? hash.slice(8) : new URLSearchParams(location.search).get('scene');
-    return {view: gallery ? 'dataset' : 'home', scene, anchor: hash.startsWith('dataset/') ? 'samples' : hash};
-  }
-  const entry = route();
-  const navigationType = performance.getEntriesByType('navigation')[0]?.type;
-  const reloadGallery = entry.view === 'dataset' && navigationType === 'reload';
-  if (reloadGallery && location.hash !== '#dataset') {
+  function route({reload = false} = {}) {
     const url = new URL(location.href);
-    if (entry.scene) url.searchParams.set('scene', entry.scene);
-    url.hash = 'dataset';
-    history.replaceState(history.state, '', url);
+    if (url.hash === '#pc-compare') url.hash = viewer;
+    const hash = url.hash.slice(1);
+    const sceneLink = hash.startsWith('dataset/');
+    const gallery = sceneLink || ['dataset', 'rgb-preview', 'samples', 'overview', 'data-composition', 'dataset-bibtex'].includes(hash);
+    // Read older scene links once, then leave only the page or section in the URL.
+    const scene = gallery ? (sceneLink ? hash.slice(8) : url.searchParams.get('scene')) : undefined;
+    const anchor = gallery && reload ? 'dataset' : sceneLink ? 'samples' : hash;
+    if (url.searchParams.has('scene')) url.searchParams.delete('scene');
+    if (sceneLink || (gallery && reload)) url.hash = anchor;
+    if (url.href !== location.href) history.replaceState(history.state, '', url);
+    if (gallery) return {view: 'dataset', scene, anchor};
+    return {view: [viewer, 'viewer-controls', 'interactive'].includes(hash) ? viewer : 'home', anchor: hash};
   }
+  const navigationType = performance.getEntriesByType('navigation')[0]?.type;
+  const entry = route({reload: navigationType === 'reload'});
+  const reloadGallery = entry.view === 'dataset' && navigationType === 'reload';
   root.dataset.projectView = entry.view;
 
   // A reload can restore a saved scroll offset *after* our initial route has run.
@@ -46,7 +47,7 @@
     let previous, entering;
 
     function show({clicked = false, initial = false} = {}) {
-      const next = route();
+      const next = initial ? entry : route();
       const pane = document.getElementById(next.view);
       const changed = previous !== next.view;
       const moveFocus = !initial && changed && !bar.contains(document.activeElement);

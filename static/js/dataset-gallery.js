@@ -106,7 +106,6 @@
     video.setAttribute('aria-label', scene[1]);
     resume = fromClick || !motion.matches;
     playback();
-    if (fromClick) history.replaceState(history.state, '', '#dataset/' + encodeURIComponent(id));
   }
 
   function renderThumbnails() {
