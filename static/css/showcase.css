@@ -111,6 +111,8 @@ table.comparison-table :is(th,td) {padding:.5rem .4rem;text-align:center;vertica
 .comparison-table thead tr:first-child th:last-child {border-right:0}
 .comparison-table thead tr:first-child th:first-child,.comparison-table tbody th {position:sticky;left:0;z-index:1;text-align:left;padding-left:1rem}
 .comparison-table tbody th {background:#fff;font-weight:600;white-space:normal}
+.comparison-table tbody .comparison-ours > * {background:#f7f2fc}
+.comparison-table tbody .comparison-ours-full > * {background:#f0eafa}
 .comparison-table tbody th a {color:inherit}
 .comparison-table tbody th a:is(:hover,:focus-visible) {text-decoration:underline}
 #highlights-title {text-align:left}
