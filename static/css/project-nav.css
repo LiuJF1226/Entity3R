@@ -34,7 +34,7 @@ html {
 }
 .project-bar a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .project-wordmark { justify-self: start; }
-.project-wordmark img { display: block; width: clamp(5.5rem, 8vw, 7rem); height: auto; }
+.project-wordmark img { display: block; width: clamp(6.25rem, 9vw, 8.25rem); height: auto; }
 .project-sections, .project-resources { display: flex; align-items: center; }
 .project-sections { gap: clamp(1rem, 2.3vw, 2.8rem); }
 .project-sections a { position: relative; }
