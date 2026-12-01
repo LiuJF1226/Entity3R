@@ -1,0 +1,111 @@
+#samples .data-sample-card {margin-top:0}
+.ew-scene-carousel {
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:start;
+  gap:clamp(.35rem,1.2vw,.75rem);
+}
+.ew-scene-strip {
+  --scenes-per-view:6;--scene-gap:.6rem;overflow:clip;
+}
+.ew-scene-track {
+  position:relative;display:grid;grid-auto-flow:column;align-items:start;gap:var(--scene-gap);
+  grid-auto-columns:calc((100% - (var(--scenes-per-view) - 1)*var(--scene-gap))/var(--scenes-per-view));
+}
+.ew-scene-track.is-sliding {transition:transform .32s ease-out}
+.ew-scene-arrow {
+  width:clamp(30px,4vw,40px);aspect-ratio:1;display:grid;place-items:center;align-self:center;
+  border:1px solid var(--rule);border-radius:50%;padding:0;background:#ffffffa6;color:var(--ink);cursor:pointer;
+}
+.ew-scene-arrow svg {width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ew-scene-arrow:hover:not(:disabled) {background:#fff}
+.ew-scene-arrow:disabled {opacity:.4;cursor:default}
+.ew-scene-arrow:focus-visible {outline:2px solid var(--accent);outline-offset:2px}
+.ew-scene-pick {
+  min-width:0;border:0;background:transparent;color:var(--ink);padding:0;cursor:pointer;font:inherit;
+}
+@media (max-width:700px) {
+  .ew-scene-strip {--scenes-per-view:3;--scene-gap:.4rem}
+}
+.ew-scene-pick:hover .data-sample-frame {border-color:#879fc2}
+.ew-scene-pick[aria-pressed="true"] .data-sample-frame {border-color:#3273dc}
+.ew-scene-pick:focus-visible {outline:2px solid var(--accent);outline-offset:-2px;border-radius:9px}
+.ew-scene-preview {margin:0}
+.ew-scene-preview video {height:auto;max-height:none;background:#101722}
+.ew-scene-preview figcaption {margin-top:.65rem}
+
+#dataset #overview .section-note {text-align:justify}
+
+.composition-table {min-width:43rem}
+.composition-table .composition-ref {color:var(--muted);font-size:.82em;font-weight:400;white-space:nowrap}
+.composition-table tfoot > tr > * {background:#fff;border-top:1px solid var(--rule);font-weight:700}
+.composition-table tfoot th {position:sticky;left:0;text-align:left;padding-left:1rem}
+
+.ew-overview-card {
+  border-radius: 16px;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid var(--rule);
+  padding: 0;
+}
+
+.ew-overview-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+
+
+.ew-cover {
+  position:relative; isolation:isolate; display:grid; place-items:center;
+  height:calc(100vh - var(--project-bar-height)); height:calc(100svh - var(--project-bar-height));
+  overflow:hidden; overflow:clip; color:white; text-align:center;
+  background:#243e58 url('../videos/dataset-rgb/entityworld-mosaic.webp?v=7') center / 100% 100% no-repeat;
+}
+.ew-cover video,.ew-cover::after {position:absolute;inset:0;width:100%;height:100%}
+.ew-cover video {object-fit:fill;z-index:0}
+.ew-cover::after {
+  content:"";pointer-events:none;z-index:1;
+  background:radial-gradient(ellipse min(43rem,54vw) min(17rem,45vh) at center,
+    rgba(14,32,49,.64) 0%,rgba(14,32,49,.48) 45%,transparent 100%);
+}
+.ew-cover-copy {position:relative;z-index:2;width:min(92%,52rem)}
+#dataset .ew-cover-name {line-height:0;margin:0 auto;width:min(81%,35rem)}
+.ew-cover-name img {
+  display:block;width:100%;height:auto;
+  filter:drop-shadow(0 2px 3px rgba(19,27,66,.62))
+    drop-shadow(-3px 0 9px rgba(91,172,255,.52))
+    drop-shadow(4px 0 12px rgba(156,103,255,.52));
+}
+.ew-cover-stats {
+  display:grid;grid-template-columns:1fr 1fr minmax(max-content, 1.85fr);gap:clamp(.45rem,1.15vw,.9rem);
+  margin:clamp(.5rem,1.8vh,1rem) 0 0;
+}
+.ew-cover-stats > div {
+  display:grid;align-content:center;gap:.32rem;padding:clamp(.55rem,1.5vw,1.05rem) .75rem;
+  border:1px solid rgba(255,255,255,.82);border-radius:13px;
+  background:rgba(255,255,255,.9);
+  color:#4b5058;
+}
+.ew-cover-stats dt {
+  color:#213653;font-size:clamp(1.05rem,2.1vw,1.95rem);
+  line-height:1.12;font-weight:680;letter-spacing:-.025em;
+}
+.ew-cover-stats dd {margin:0;font-size:clamp(.71rem,1.05vw,.94rem);line-height:1.35}
+.ew-motion-key:not(:focus-visible) {position:absolute;width:1px;height:1px;padding:0;clip-path:inset(50%);overflow:hidden}
+.ew-motion-key:focus-visible {position:absolute;z-index:3;bottom:1rem;padding:.5rem 1rem}
+@media (max-aspect-ratio:4/5) {
+  /* Use the spare height for the wordmark and legend. Keep all 20 landscape clips in view. */
+  .ew-cover {background:linear-gradient(155deg,#273e5d,#406785 58%,#253b58)}
+  .ew-cover::before {content:"";position:absolute;inset:-1rem;z-index:-3;background:center/cover url('../videos/dataset-rgb/entityworld-mosaic.webp?v=7');filter:blur(20px);opacity:.28}
+  .ew-cover::after {content:none}
+  .ew-cover video {top:50%;height:auto;aspect-ratio:20/9;transform:translateY(-50%)}
+  .ew-cover-copy {display:contents}
+  #dataset .ew-cover-name {position:absolute;z-index:2;width:min(83%,32rem);bottom:calc(50% + 22.5vw + clamp(1rem,5vh,3rem))}
+  .ew-cover-stats {position:absolute;z-index:2;top:calc(50% + 22.5vw + clamp(1rem,5vh,3rem));width:92%;margin:0}
+}
+
+@media (max-width:620px) {
+  .ew-cover-stats {grid-template-columns:1fr 1fr}
+  .ew-cover-stats > div:last-child {grid-column:1 / -1;padding-inline:.35rem}
+  .ew-cover-stats > div:last-child dd {font-size:clamp(.62rem,2.6vw,.78rem)}
+}

@@ -46,6 +46,7 @@ depth: `#version 300 es
  uniform mat4 pose;
  uniform sampler2D depth;
  uniform float depthscale;
+ uniform bool depth_reject_blue;
  uniform float point_size;
  uniform int width;
  uniform int height;
@@ -64,13 +65,14 @@ depth: `#version 300 es
  vec2 uv;
  uv.x = (float(x) + 0.5) / float(width);
  uv.y = (float(y) + 0.5) / float(height);
- highp float z = d(uv);
+ vec4 sample_depth = texture(depth, uv);
+ highp float z = depthscale * (sample_depth.r + sample_depth.g/256.0);
  // Cull points with high gradient.
  vec2 dx = vec2(1.0 / float(width), 0.0);
  vec2 dy = vec2(0.0, 1.0 / float(height));
  highp float gx = abs(d(uv + dx) - d(uv - dx));
  highp float gy = abs(d(uv + dy) - d(uv - dy));
- if (gx > max_grad * z || gy > max_grad * z) {
+ if ((depth_reject_blue && sample_depth.b > 0.5) || gx > max_grad * z || gy > max_grad * z) {
  z = 0.0;
  }
  if (z <= 0.0) {
@@ -807,6 +809,7 @@ function prepareDrawPoints(camera_matrix, stride, size, size_factor) {
  gl.uniform1i(p.uniform.mask, 2)
  gl.uniform1i(p.uniform.depth, 1)
  gl.uniform1f(p.uniform.depthscale, data.depth_scale);
+ gl.uniform1i(p.uniform.depth_reject_blue, data.depth_reject_channel === 'blue' ? 1 : 0);
  gl.uniform1f(p.uniform.max_grad, state.z_clamp * 2);
  gl.uniform1f(p.uniform.point_size, size * size_factor);
  gl.uniform1i(p.uniform.width, data.width);
@@ -1153,6 +1156,7 @@ async function fitDefaultView(packed_data, override, gen) {
    for (let y = 0; y < h; y += step) {
     for (let x = 0; x < w; x += step) {
      const o = (y * w + x) * 4;
+     if (data.depth_reject_channel === 'blue' && px[o + 2] > 127) continue;
      const z = scale * (px[o] / 255 + px[o + 1] / 255 / 256);
      if (z <= 1e-4) continue;
      const u = (x + 0.5) / w;
@@ -1216,13 +1220,18 @@ let data = false;
 let frame_time = Date.now();
 let scrubbing = false;
 let stageVisible = false;
-const viewerVisible = () => stageVisible && !document.hidden;
+const viewerVisible = () => stageVisible && !document.hidden &&
+ document.documentElement.dataset.projectView === 'interactive-viewer';
 
 function observeViewer(stage) {
  function syncVisibility() {
   frame_time = Date.now();
   if (viewerVisible()) syncInputVideo();
-  else document.querySelectorAll(viewerVideos).forEach(video => video.pause());
+  else document.querySelectorAll(viewerVideos).forEach(video => {
+   video.pause();
+   const clock = videoClocks.get(video);
+   if (clock) clock.progressAt = 0;
+  });
  }
  function setVisible(value) {
   if (stageVisible === value) return;
@@ -1241,6 +1250,7 @@ function observeViewer(stage) {
   check();
  }
  document.addEventListener('visibilitychange', syncVisibility);
+ document.addEventListener('project:view', syncVisibility);
 }
 
 function syncScrub(force) {
@@ -1545,7 +1555,7 @@ function addHandlers(canvas) {
  return false;
  }
  document.addEventListener('keydown', (e) => {
- if (e.ctrlKey || e.metaKey || e.altKey || typingTarget(e)) return;
+ if (!viewerVisible() || e.ctrlKey || e.metaKey || e.altKey || typingTarget(e)) return;
  const code = moveCode(e);
  if (code) {
  heldKeys.add(code);
@@ -1592,6 +1602,7 @@ function resize() {
  state.size_factor = dp;
  const w = canvas.clientWidth * dp;
  const h = canvas.clientHeight * dp;
+ if (!w || !h) return;
  canvas.width = w;
  canvas.height = h;
  gl.viewport(0, 0, w, h);
@@ -1826,4 +1837,9 @@ async function init() {
  document.querySelector('.load [data-scene]').click();
 }
 
-window.addEventListener('load', init);
+// Create the WebGL context on the first viewer visit and reuse it across navigation.
+document.addEventListener('project:view', function openViewer({detail}) {
+ if (detail.view !== 'interactive-viewer') return;
+ document.removeEventListener('project:view', openViewer);
+ init();
+});

@@ -1,7 +1,13 @@
-.motion {display:grid;align-items:center;min-height:100vh;min-height:100dvh;position:relative;isolation:isolate;overflow:hidden;background:#d9e1e6;color:#122237}
-#hero-film,.motion-picture,.motion-veil {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-#hero-film {z-index:-2}
-.motion-picture {display:block;object-fit:cover;object-position:center;opacity:0}
+.motion {display:grid;align-items:center;--film-start:25%;--film-height:calc(100vh - var(--project-bar-height));min-height:var(--film-height);position:relative;isolation:isolate;overflow:hidden;background:#d9e1e6;color:#122237}
+#hero-film,.motion-poster,.motion-picture,.motion-veil {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+@supports (height:100dvh) {
+  .motion {--film-height:calc(100dvh - var(--project-bar-height))}
+}
+#hero-film {z-index:-2;left:var(--film-start);width:auto;height:var(--film-height)}
+.motion-poster,.motion-picture {display:block;object-fit:fill}
+.motion-picture {opacity:0}
+.motion.preparing > #hero-film,.motion.preparing > .motion-body,.motion.preparing > .scene-switcher {visibility:hidden}
+@media (scripting:none) { .scene-switcher {visibility:hidden} }
 .motion-picture.is-current {opacity:1}
 .motion-veil {z-index:-1;background:linear-gradient(90deg,rgba(243,247,250,.98) 0%,rgba(241,246,250,.94) 26%,rgba(239,244,249,.85) 39%,rgba(230,238,247,.25) 60%,transparent 77%),linear-gradient(0deg,#15212b52,transparent 32%)}
 .hero-links,.folio {display:flex;align-items:center}
@@ -12,8 +18,8 @@
 .motion-copy {width:min(48%,560px)}
 .folio {gap:9px;color:#314856;font-size:.67rem;letter-spacing:.13em;font-weight:700}
 .folio i {width:24px;height:2px;background:currentColor}
-.motion #project-title {width:min(90%,350px);margin:.7rem 0 .8rem}
-.motion .paper-title {margin-bottom:.85rem;line-height:1.12}
+.motion #project-title {width:min(90%,350px);margin:.7rem 0 var(--heading-gap)}
+.motion .paper-title {margin-bottom:var(--heading-gap);line-height:1.12}
 .motion .project-meta a {color:#1b364c}
 .hero-links {flex-wrap:wrap;gap:8px;margin:1rem 0 .25rem}
 .hero-links .resource-pill {display:inline-flex;align-items:center;gap:7px;border-radius:20px;padding:7px 14px;background:#102a36;color:white;font:650 .85rem/1.3 system-ui,sans-serif}
@@ -24,12 +30,12 @@
 .institution-logos li:nth-child(2) {flex:1.48}
 .institution-logos li:last-child {flex:1}
 .institution-logos img {display:block;width:100%;height:auto}
-#reconstruction-hero.theatre {background:transparent;color:var(--ink);max-width:none;margin:0;padding:clamp(24px,3.2vw,45px) 0}
+#reconstruction-hero.theatre {background:transparent;color:var(--ink);max-width:none;margin:0;padding:clamp(24px,3.2vw,45px) 0;border-bottom:1px solid var(--rule)}
 .paper-title .keep-together {white-space:nowrap}
-.theatre-head {margin-bottom:16px}
+.theatre-head {margin-bottom:var(--heading-gap)}
 .theatre-head h2 {margin-top:3px;color:var(--ink);font-size:clamp(1.45rem,2.4vw,2.35rem);font-weight:650;line-height:1.13;letter-spacing:-.045em}
 .reconstruction-films {position:relative}
-.theatre > .wrap {max-width:var(--article-width)}
+.theatre > .wrap {--width:var(--article-width)}
 .screen {margin:0;min-width:0;overflow:hidden;border-radius:9px;background:#f3f4f9}
 .screen video {display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#f3f4f9}
 .screen video:not([controls]) {cursor:pointer}
@@ -55,9 +61,9 @@
 @media (min-width:1320px) {
  .motion-body.wrap {width:90%;max-width:none}
  .motion-copy {width:clamp(580px,43vw,1080px)}
- .motion #project-title {width:clamp(350px,26vw,680px);margin:0 0 clamp(16px,1.3vw,34px)}
+ .motion #project-title {width:clamp(350px,26vw,680px);margin-top:0}
  .motion .paper-title {font-size:clamp(27px,2.1vw,56px);max-width:31ch;
-   text-wrap:balance;margin-bottom:clamp(16px,1.3vw,32px)}
+   text-wrap:balance}
  .motion .project-meta {font-size:clamp(15px,1.02vw,24px)}
  .motion .project-meta .publication-authors {font-size:1em!important}
  .motion .project-meta .publication-authors:last-child {font-size:.82em!important}
@@ -73,7 +79,6 @@
 /* Keep the scene selector inside the hero, below the title and credits. */
 .motion {grid-template-rows:1fr auto}
 .scene-switcher {align-self:end;justify-self:center;display:flex;align-items:center;gap:clamp(8px,1.3vw,22px);width:min(90%,1250px);box-sizing:border-box;margin-bottom:clamp(14px,2.4vh,30px);padding:10px clamp(8px,1.35vw,22px);border:1px solid #fff9;border-radius:17px;background:#faf9f4f2;box-shadow:0 3px 18px #17263818;color:#242b2c}
-.scene-switcher[hidden] {display:none}
 .scene-stops {display:grid;grid-template-columns:repeat(3,minmax(max-content,1fr));gap:clamp(7px,1.2vw,20px);flex:1;min-width:0}
 .scene-switcher button {appearance:none;background:none;cursor:pointer;color:inherit;font:inherit}
 .scene-switcher button:focus-visible {outline:2px solid #ad3444;outline-offset:3px}
@@ -98,9 +103,7 @@
 /* The film spans the full hero height, including the area behind the controls. */
 .motion {background:#eff4f7}
 @media(min-width:901px){
-  .motion {--film-start:31%}
-  #hero-film {left:var(--film-start);width:calc(100% - var(--film-start))}
-  .motion-veil {background:linear-gradient(90deg,#eff4f7 var(--film-start),rgba(239,244,247,.88) 38%,rgba(239,244,247,.58) 45%,transparent 57%),linear-gradient(0deg,#17263425,transparent 19%)}
+  .motion-veil {background:linear-gradient(90deg,#eff4f7 var(--film-start),rgba(239,244,247,.88) calc(var(--film-start) + 7%),rgba(239,244,247,.58) calc(var(--film-start) + 14%),transparent calc(var(--film-start) + 26%)),linear-gradient(0deg,#17263425,transparent 19%)}
   .scene-switcher {justify-self:center;position:relative;left:calc(var(--film-start) / 2);width:min(43vw,700px);min-width:max-content;margin-bottom:clamp(28px,5vh,80px);padding:5px 12px;gap:12px}
   .scene-stops {gap:12px}
   .scene-stop {font-size:clamp(12px,1vw,17px)!important}
@@ -115,13 +118,7 @@
  .scene-stops {gap:3px}
 }
 
-@keyframes wordmark-float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-7px); }
-}
-
 @media (prefers-reduced-motion: no-preference) {
-  #project-title img { animation: wordmark-float 6s ease-in-out infinite; }
   .scroll-reveal {
     animation: content-arrives 1s linear both;
     animation-timeline: view();

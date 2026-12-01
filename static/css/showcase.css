@@ -1,6 +1,7 @@
 :root {
   --ink:#202e4c; --muted:#485979; --accent:#244eb0; --rule:#c4cfe5;
-  --paper:#eef3ff; --width:1232px; --article-width:1000px; --gutter:clamp(18px,4vw,64px);
+  --paper:#eef3ff; --width:1232px; --article-width:1120px; --gutter:clamp(18px,4vw,64px);
+  --heading-gap:.75rem;
 }
 html,body {background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
 /* Keep the earlier blue, lilac and cyan wash behind the entire page. */
@@ -69,23 +70,58 @@ a {color:var(--accent)}
 .film figcaption span {color:var(--muted);font-size:.75rem}
 .demo-group + .demo-group {margin-top:clamp(20px,2.3vw,32px)}
 .section,.teaser {padding:clamp(24px,3.4vw,48px) var(--gutter);border-bottom:1px solid var(--rule)}
-.section .title.is-3 {font-size:clamp(1.65rem,2.6vw,2.4rem);letter-spacing:-.045em;color:var(--ink);margin-bottom:.75rem}
+.section .title.is-3 {font-size:clamp(1.65rem,2.6vw,2.4rem);letter-spacing:-.045em;color:var(--ink);margin-bottom:var(--heading-gap)}
+.section .title.is-3 + * {margin-top:0}
 .section-note {color:var(--muted);margin-bottom:1rem}
 #interactive-viewer .eyebrow {margin-bottom:.45rem}
-.section > .container.is-max-desktop,.teaser > .container.is-max-desktop {width:100%;max-width:var(--article-width)}
+.container.is-max-desktop {width:100%;max-width:var(--article-width)}
+@media (min-width:1200px) {
+  .mv-scenes {max-width:295px}
+  #interactive {min-height:clamp(360px,24vw,520px)}
+}
 .mv-stage,.mv-panel,.pc-controls,.fig-card,.stat-card {border:1px solid var(--rule);background:#fff;box-shadow:none}
 @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
   .hover-lift,.stat-card {transition:transform .35s ease,box-shadow .35s ease}
   .hover-lift:hover,.stat-card:hover {transform:translateY(-4px);box-shadow:0 12px 30px rgba(54,76,126,.16)}
 }
 #abstract .abstract-copy {padding:clamp(18px,3vw,36px)}
-#abstract .content {width:100%;margin:auto;text-align:justify;line-height:1.68}
+#abstract .content {max-width:96ch;margin:auto;text-align:justify;line-height:1.68}
 #abstract .title {text-align:center}
-.data-sample-card {display:grid;gap:clamp(10px,1.5vw,18px);padding:clamp(12px,2vw,24px);margin-top:2rem}
-.data-sample-card > .title {margin:0}
+.data-sample-card {display:grid;gap:var(--heading-gap);padding:clamp(12px,2vw,24px);margin-top:1rem}
+.data-sample-head {display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.5rem 1rem}
+.data-sample-head > .title {margin:0}
 .data-sample-card > .data-sample-hint,.data-sample-card > .data-sample-row,.data-sample-card > .figure-caption {margin:0}
 .data-sample-card video {display:block;width:100%;max-height:520px;background:#111;border-radius:8px}
 .paper-fig {display:block}
+.comparison-figure {padding:clamp(4px,.5vw,8px)}
+.comparison-data {margin-top:1.5rem}
+.comparison-scroll {overflow-x:auto}
+.comparison-scroll:focus-visible {outline:2px solid var(--accent);outline-offset:-2px}
+.comparison-table {border-collapse:separate;border-spacing:0;width:100%;font-size:.875rem;line-height:1.4;font-variant-numeric:tabular-nums;color:var(--ink)}
+table.comparison-table :is(th,td) {padding:.5rem .4rem;text-align:center;vertical-align:middle;white-space:nowrap}
+.comparison-table thead th,.comparison-table tbody tr:not(:last-child) > * {border-bottom:1px solid var(--rule)}
+.comparison-table thead th {color:var(--ink);background:#eff3fc;border-right:1px solid var(--rule)}
+#runtime .runtime-note {position:relative;display:block;block-size:26px;margin-top:.25rem;color:var(--muted);font-weight:400}
+/* Scale ordinary-sized text so browser minimum font settings do not enlarge this note. */
+#runtime .runtime-note > span {
+  position:absolute;top:0;left:50%;white-space:nowrap;font-size:16px;line-height:1.3;
+  transform:translateX(-50%) scale(.625);transform-origin:top center;
+}
+.comparison-table thead tr:first-child th {background:#e2eafa}
+.comparison-table thead tr:first-child th:last-child {border-right:0}
+.comparison-table thead tr:first-child th:first-child,.comparison-table tbody th {position:sticky;left:0;z-index:1;text-align:left;padding-left:1rem}
+.comparison-table tbody th {background:#fff;font-weight:600;white-space:normal}
+.comparison-table tbody th a {color:inherit}
+.comparison-table tbody th a:is(:hover,:focus-visible) {text-decoration:underline}
+#highlights-title {text-align:left}
+.highlight-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.6vw,20px);list-style:none;margin:0;padding:0}
+.highlight-card {display:grid;grid-template-columns:auto minmax(0,1fr);align-content:start;align-items:center;gap:var(--heading-gap) 12px;padding:clamp(20px,2.4vw,32px);border:1px solid var(--rule);border-radius:16px;background:rgba(255,255,255,.86);text-align:left}
+.highlight-icon {display:block;width:48px;height:48px}
+.highlight-card h3 {margin:0;color:var(--ink);font-size:clamp(1.05rem,1.6vw,1.25rem);font-weight:650;line-height:1.25}
+.highlight-card p {grid-column:1 / -1;color:var(--muted);line-height:1.5;text-align:justify}
+@media(max-width:640px) {
+  .highlight-grid {grid-template-columns:1fr}
+}
 .footer {background:rgba(246,248,255,.56);padding:1.5rem var(--gutter);color:var(--muted);font-size:.9rem}
 .footer a {text-decoration:underline;text-underline-offset:2px}
 @media(max-width:800px){

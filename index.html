@@ -7,6 +7,8 @@
   <meta name="keywords" content="Entity3R, EntityWorld, 3D entity segmentation, geometric foundation model">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Entity3R: An End-to-End Entity-Aware Geometric Foundation Model</title>
+  <link rel="preload" as="image" href="static/images/wordmark.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="static/images/showcase/living-room-first.webp" fetchpriority="high">
   <link rel="icon" type="image/png" href="./static/images/favicon_logo.png?v=5">
 
 
@@ -39,18 +41,9 @@
       text-align: justify;
     }
 
-    .highlight-box {
-      background: #f8f9fa;
-      border-radius: 10px;
-      padding: 1.25rem 1.5rem;
-      margin-top: 1rem;
-    }
-
-    .highlight-box li { margin-bottom: 0.55rem; }
-
     .stat-row {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(max-content, 1.25fr);
       gap: 1rem;
       margin: 1.25rem 0 0.5rem;
     }
@@ -324,17 +317,15 @@
       border-radius: 0 999px 999px 0;
     }
 
-    #input-video {
+    .mv-input-slot {
       position: absolute;
       z-index: 3;
       top: 12px;
       left: 12px;
       width: 28%;
       max-width: 280px;
-      border: 2px solid #fff;
-      border-radius: 6px;
-      box-shadow: 0 0 4px #888;
-      background: #000;
+      aspect-ratio: 16 / 9;
+      pointer-events: none;
     }
 
     .mv-panel {
@@ -529,7 +520,7 @@
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 6px 20px;
-      flex: 1 1 auto;
+      flex: 1 1 0%;
       width: auto;
       min-width: 0;
       margin: 0;
@@ -547,17 +538,30 @@
       width: 42%;
     }
 
-    .cmp-grid.cmp-single video + video,
+    .cmp-grid.cmp-single .cmp-video-slot + .cmp-video-slot,
     .cmp-grid.cmp-single .cmp-collabel + .cmp-collabel { display: none; }
 
-    .cmp-grid video {
+    .cmp-video-slot {
+      position: relative;
+      min-width: 0;
+      aspect-ratio: 16 / 9;
+    }
+
+    .mv-input-slot video,
+    .cmp-video-slot video {
+      position: absolute;
       display: block;
-      width: 100%;
-      background: #000;
+      box-sizing: content-box;
+      max-width: calc(100% - 4px);
+      max-height: calc(100% - 4px);
       border: 2px solid #fff;
       border-radius: 6px;
       box-shadow: 0 0 4px #888;
     }
+
+    .mv-input-slot video { top: 0; left: 0; }
+    .cmp-video-slot video { top: 50%; left: 50%; transform: translate(-50%, -50%); }
+    :is(.mv-input-slot, .cmp-video-slot) video:not([src]) { visibility: hidden; }
 
     .load {
       display: grid;
@@ -638,7 +642,7 @@
       outline-offset: 2px;
     }
 
-    #bibtex .bibtex-card pre {
+    .bibtex-card pre {
       margin: 0;
       padding: 0;
       background: transparent;
@@ -660,23 +664,45 @@
     }
 
   </style>
-  <link rel="stylesheet" href="static/css/showcase.css?v=9">
-  <link rel="stylesheet" href="static/css/cinema.css?v=29">
+  <link rel="stylesheet" href="static/css/showcase.css?v=33">
+  <link rel="stylesheet" href="static/css/cinema.css?v=37">
 
-  <script defer src="./static/js/fontawesome.all.min.js"></script>
+  <!-- Icons: Font Awesome Free 5.15.1, CC BY 4.0 (https://fontawesome.com/license/free). -->
+  <link rel="stylesheet" href="static/css/project-nav.css?v=9">
+  <link rel="stylesheet" href="static/css/dataset.css?v=34">
+  <script src="static/js/project-nav.js?v=11"></script>
+  <script defer src="static/js/dataset-gallery.js?v=34"></script>
 </head>
 <body>
 <a class="skip" href="#reconstruction-hero">Skip to scenes</a>
+<header class="project-bar">
+  <nav aria-label="Project navigation">
+    <a class="project-wordmark" href="#home" aria-label="Entity3R home"><img src="static/images/wordmark.webp" alt="" width="1160" height="345"></a>
+    <div class="project-sections">
+      <a href="#home" aria-current="page">Home</a>
+      <a href="#interactive-viewer"><span class="viewer-prefix">Interactive&nbsp;</span>Viewer</a>
+      <a href="#dataset">Data Gallary</a>
+    </div>
+    <div class="project-resources">
+      <a href="https://arxiv.org/abs/2611.35909">Paper</a>
+      <span aria-hidden="true">/</span>
+      <a href="https://github.com/LiuJF1226/Entity3R">Code</a>
+    </div>
+  </nav>
+</header>
 <main>
+<div id="home" tabindex="-1" aria-labelledby="project-title">
 <section class="motion" id="top" aria-labelledby="project-title">
+  <script>document.currentScript.parentElement.classList.add('preparing');</script>
   <div id="hero-film">
+    <img class="motion-poster" src="static/images/showcase/living-room-first.webp" width="1280" height="720" alt="" fetchpriority="high">
     <video class="motion-picture" muted playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
     <video class="motion-picture" muted playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
   </div>
   <div class="motion-veil"></div>
   <div class="motion-body wrap">
     <div class="motion-copy">
-      <h1 id="project-title"><img src="static/images/logo.png?v=8" width="1160" height="345" alt="Entity3R"></h1>
+      <h1 id="project-title"><img src="static/images/wordmark.webp" width="1160" height="345" alt="Entity3R"></h1>
       <p class="paper-title">Entity3R: An End-to-End <span class="keep-together">Entity-Aware</span> Geometric Foundation Model</p>
       <div class="project-meta"><div class="is-size-5 publication-authors">
             <span class="author-block">
@@ -694,6 +720,7 @@
             <span class="author-block">
               <a href="https://bbbbby-99.github.io/yanqibao.github.io/" target="_blank">Yanqi Bao<sup>3</sup></a>,
             </span>
+            <br class="is-hidden-touch is-hidden-desktop-only">
             <span class="author-block">
               <a href="https://openreview.net/profile?id=~Weiqiang_Ren2" target="_blank">Weiqiang Ren<sup>3</sup></a>,
             </span>
@@ -718,9 +745,9 @@
           </div></div>
 
       <div class="hero-links" role="group" aria-label="Project resources">
-        <a class="resource-pill" href="https://arxiv.org/abs/2611.35909"><i class="fas fa-file-pdf" aria-hidden="true"></i> Paper</a>
-        <a class="resource-pill" href="https://github.com/LiuJF1226/Entity3R"><i class="fab fa-github" aria-hidden="true"></i> Code</a>
-        <a class="resource-pill" href=""><i class="far fa-images" aria-hidden="true"></i> Datasets</a>
+        <a class="resource-pill" href="https://arxiv.org/abs/2611.35909"><svg aria-hidden="true" focusable="false" width="0.75em" height="1em" viewBox="0 0 384 512" fill="currentColor"><path d="M181.9 256.1c-5-16-4.9-46.9-2-46.9 8.4 0 7.6 36.9 2 46.9zm-1.7 47.2c-7.7 20.2-17.3 43.3-28.4 62.7 18.3-7 39-17.2 62.9-21.9-12.7-9.6-24.9-23.4-34.5-40.8zM86.1 428.1c0 .8 13.2-5.4 34.9-40.2-6.7 6.3-29.1 24.5-34.9 40.2zM248 160h136v328c0 13.3-10.7 24-24 24H24c-13.3 0-24-10.7-24-24V24C0 10.7 10.7 0 24 0h200v136c0 13.2 10.8 24 24 24zm-8 171.8c-20-12.2-33.3-29-42.7-53.8 4.5-18.5 11.6-46.6 6.2-64.2-4.7-29.4-42.4-26.5-47.8-6.8-5 18.3-.4 44.1 8.1 77-11.6 27.6-28.7 64.6-40.8 85.8-.1 0-.1.1-.2.1-27.1 13.9-73.6 44.5-54.5 68 5.6 6.9 16 10 21.5 10 17.9 0 35.7-18 61.1-61.8 25.8-8.5 54.1-19.1 79-23.2 21.7 11.8 47.1 19.5 64 19.5 29.2 0 31.2-32 19.7-43.4-13.9-13.6-54.3-9.7-73.6-7.2zM377 105L279 7c-4.5-4.5-10.6-7-17-7h-6v128h128v-6.1c0-6.3-2.5-12.4-7-16.9zm-74.1 255.3c4.1-2.7-2.5-11.9-42.8-9 37.1 15.8 42.8 9 42.8 9z"/></svg> Paper</a>
+        <a class="resource-pill" href="https://github.com/LiuJF1226/Entity3R"><svg aria-hidden="true" focusable="false" width="0.96875em" height="1em" viewBox="0 0 496 512" fill="currentColor"><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg> Code</a>
+        <a class="resource-pill" href="#dataset"><svg aria-hidden="true" focusable="false" width="1.125em" height="1em" viewBox="0 0 576 512" fill="currentColor"><path d="M480 416v16c0 26.51-21.49 48-48 48H48c-26.51 0-48-21.49-48-48V176c0-26.51 21.49-48 48-48h16v48H54a6 6 0 0 0-6 6v244a6 6 0 0 0 6 6h372a6 6 0 0 0 6-6v-10h48zm42-336H150a6 6 0 0 0-6 6v244a6 6 0 0 0 6 6h372a6 6 0 0 0 6-6V86a6 6 0 0 0-6-6zm6-48c26.51 0 48 21.49 48 48v256c0 26.51-21.49 48-48 48H144c-26.51 0-48-21.49-48-48V80c0-26.51 21.49-48 48-48h384zM264 144c0 22.091-17.909 40-40 40s-40-17.909-40-40 17.909-40 40-40 40 17.909 40 40zm-72 96l39.515-39.515c4.686-4.686 12.284-4.686 16.971 0L288 240l103.515-103.515c4.686-4.686 12.284-4.686 16.971 0L480 208v80H192v-48z"/></svg> Datasets</a>
       </div>
       <ul class="institution-logos" aria-label="Author affiliations">
         <li><img src="static/images/institutions/hkust.png" width="558" height="178" alt="The Hong Kong University of Science and Technology"></li>
@@ -729,9 +756,19 @@
       </ul>
     </div>
   </div>
-  <div class="scene-switcher" role="group" aria-label="Background navigation scenes" hidden>
+  <div class="scene-switcher" role="group" aria-label="Background navigation scenes">
     <button class="scene-arrow" type="button" data-step="-1" aria-label="Previous background scene" aria-controls="hero-film"><span aria-hidden="true">‹</span></button>
-    <div class="scene-stops"></div>
+    <div class="scene-stops">
+      <button class="scene-stop" type="button" aria-controls="hero-film" aria-pressed="true" data-clip="living-room-nav" data-version="11">
+        <span class="scene-track" aria-hidden="true"><i></i></span><span class="scene-num">01</span><span class="scene-name">Living Room</span>
+      </button>
+      <button class="scene-stop" type="button" aria-controls="hero-film" aria-pressed="false" data-clip="vintage-house-nav" data-version="14">
+        <span class="scene-track" aria-hidden="true"><i></i></span><span class="scene-num">02</span><span class="scene-name">Vintage House</span>
+      </button>
+      <button class="scene-stop" type="button" aria-controls="hero-film" aria-pressed="false" data-clip="waymo-nav" data-version="12">
+        <span class="scene-track" aria-hidden="true"><i></i></span><span class="scene-num">03</span><span class="scene-name">City Street</span>
+      </button>
+    </div>
     <button class="scene-arrow" type="button" data-step="1" aria-label="Next background scene" aria-controls="hero-film"><span aria-hidden="true">›</span></button>
   </div>
 </section>
@@ -740,21 +777,24 @@
   <header class="theatre-head">
     <h2 id="theatre-title">Entity-aware Reconstruction Demos</h2>
   </header>
-  <div class="film-pager" role="group" aria-label="Reconstruction videos" hidden>
-    <button type="button" data-film-step="-1" aria-label="Previous video" aria-controls="reconstruction-films">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m6-6-6 6 6 6"/></svg>
-    </button>
-    <span class="film-status" aria-live="polite" aria-atomic="true"><strong class="film-room">Meeting Room</strong><span class="film-count">1 / 2</span></span>
-    <button type="button" data-film-step="1" aria-label="Next video" aria-controls="reconstruction-films">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
-    </button>
+  <div class="film-tools">
+    <div class="film-pager" role="group" aria-label="Reconstruction videos" hidden>
+      <button type="button" data-film-step="-1" aria-label="Previous video" aria-controls="reconstruction-films">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m6-6-6 6 6 6"/></svg>
+      </button>
+      <span class="film-status" aria-live="polite" aria-atomic="true"><strong class="film-room">Meeting Room</strong><span class="film-count">1 / 2</span></span>
+      <button type="button" data-film-step="1" aria-label="Next video" aria-controls="reconstruction-films">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
+      </button>
+    </div>
+    <p class="viewer-entry"><a href="#interactive-viewer">Open Interactive Viewer <span aria-hidden="true">→</span></a></p>
   </div>
   <div class="reconstruction-films" id="reconstruction-films">
     <figure class="screen" data-room="Meeting Room">
       <video src="static/videos/meeting-room-rec.mp4" poster="static/images/showcase/meeting-room-rec-start.webp" aria-label="Meeting Room reconstruction" controls muted loop playsinline preload="metadata"></video>
     </figure>
     <figure class="screen" data-room="Living Room">
-      <video src="static/videos/living-room-rec.mp4?v=6" poster="static/images/showcase/living-room-rec-start.webp" aria-label="Living Room reconstruction" controls muted loop playsinline preload="metadata"></video>
+      <video src="static/videos/living-room-rec.mp4?v=7" poster="static/images/showcase/living-room-rec-start.webp?v=7" aria-label="Living Room reconstruction" controls muted loop playsinline preload="metadata"></video>
     </figure>
     <button type="button" class="film-play" aria-label="Play reconstruction video" hidden>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5a1.5 1.5 0 0 1 2.3-1.27l13 8.5a1.5 1.5 0 0 1 0 2.54l-13 8.5A1.5 1.5 0 0 1 6 20.5Z" fill="currentColor"/></svg>
@@ -762,14 +802,289 @@
   </div>
  </div>
 </section>
-<script src="static/js/cinema.js?v=48" defer></script>
-<span id="pc-compare" aria-hidden="true"></span>
-<section class="section" id="interactive-viewer">
+<script src="static/js/cinema.js?v=54" defer onerror="document.getElementById('top').classList.remove('preparing')"></script>
+<section class="section" id="abstract" aria-labelledby="abstract-title">
   <div class="container is-max-desktop">
-    <h2 class="title is-3">Interactive Viewer</h2>
+    <div class="fig-card">
+      <img class="paper-fig" width="6094" height="2644" loading="lazy" src="static/images/teaser.jpg" alt="Entity3R teaser (Figure 1)">
+      <div class="abstract-copy">
+        <h2 class="title is-3" id="abstract-title">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>
+            Class-agnostic 3D entity understanding aims to recover open-world entity identities with basic scene geometry from multi-view images or videos.
+            Recent state-of-the-art methods built on instance-grounded geometric foundation models rely on hyperparameter-sensitive clustering to decode objects, which makes entity mask inference unreliable and costly.
+            They also inherit the low native resolution of geometry transformers, limiting fine-grained entity perception.
+            We present <b>Entity3R</b>, an end-to-end, entity-aware 3D/4D geometric foundation model.
+            Entity3R extracts high-resolution geometry-instance representations with a dual-branch backbone, and decodes 3D/4D-consistent entity masks through learnable global object queries that interact with frame-level instance features.
+            This design enables accurate and efficient 3D entity segmentation without post-hoc clustering.
+            We further introduce a training-free, chunk-wise decoding strategy that allows Entity3R to decode more entities than its query budget and to process longer input sequences.
+            To train Entity3R, we build <b>EntityWorld</b>, a large-scale corpus for joint geometry and instance learning, containing 360K sequences and 84.8M frames drawn from existing geometric datasets and newly collected photorealistic game data.
+            Entity masklets are generated at scale by an automatic annotation pipeline.
+            Trained on EntityWorld, Entity3R achieves state-of-the-art performance on both entity segmentation and geometric reconstruction benchmarks.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<section class="section" id="method">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">Method Overview</h2>
+    <div class="fig-card hover-lift">
+      <img class="paper-fig" width="3110" height="1773" loading="lazy" src="static/images/overview.jpg" alt="Entity3R overview">
+    </div>
+    <p class="figure-caption">
+      <b>Overview of Entity3R.</b>
+      We achieve 3D class-agnostic entity understanding with geometric reconstruction in an end-to-end manner.
+      Fine-grained geometry-instance representation is first extracted from high-resolution inputs using a dual-branch backbone.
+      Then, the representation is fed into dense prediction heads for high-resolution depth and instance maps.
+      Learnable object queries are updated in the entity decoder by alternately attending to the cross-view consistent instance features, and are decoded into class-agnostic entity masklets.
+      We also propose a chunk-wise object decoding strategy as a memory-efficient plug-in for boosting inference scalability.
+    </p>
+  </div>
+</section>
+
+<section class="section" id="entityworld">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">EntityWorld Dataset</h2>
+    <div class="stat-row">
+      <div class="stat-card">
+        <div class="stat-num">84.8M</div>
+        <div class="stat-label">Annotated Frames</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">360K</div>
+        <div class="stat-label">Sequences</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">Open-domain</div>
+        <div class="stat-label">Indoor / Outdoor · Static / Dynamic · Real / Synthetic</div>
+      </div>
+    </div>
+
+    <figure class="fig-card data-sample-card" aria-labelledby="data-samples-title">
+      <div class="data-sample-head">
+        <h3 class="title is-5" id="data-samples-title">Data Samples</h3>
+        <p class="viewer-entry"><a href="#dataset">Open Data Gallery <span aria-hidden="true">→</span></a></p>
+      </div>
+      <p class="data-sample-hint">Click an image to switch scenes.</p>
+      <div class="data-sample-row">
+        <div class="data-sample-item">
+          <div class="data-sample-frame is-selected" data-scene="likeadragon8_001" onclick="loadDataSample('likeadragon8_001')">
+            <img class="data-sample-pick" src="static/videos/datasample/thumbs/likeadragon8_001.jpg?v=1" alt="EntityWorld-Game">
+          </div>
+          <p class="data-sample-name">EntityWorld-Game</p>
+        </div>
+        <div class="data-sample-item">
+          <div class="data-sample-frame" data-scene="ff7remake" onclick="loadDataSample('ff7remake')">
+            <img class="data-sample-pick" src="static/videos/datasample/thumbs/ff7remake.jpg?v=1" alt="EntityWorld-Game">
+          </div>
+          <p class="data-sample-name">EntityWorld-Game</p>
+        </div>
+        <div class="data-sample-item">
+          <div class="data-sample-frame" data-scene="witcher3" onclick="loadDataSample('witcher3')">
+            <img class="data-sample-pick" src="static/videos/datasample/thumbs/witcher3.jpg?v=1" alt="EntityWorld-Game">
+          </div>
+          <p class="data-sample-name">EntityWorld-Game</p>
+        </div>
+        <div class="data-sample-item">
+          <div class="data-sample-frame" data-scene="dl3dv" onclick="loadDataSample('dl3dv')">
+            <img class="data-sample-pick" src="static/videos/datasample/thumbs/dl3dv.jpg?v=1" alt="DL3DV">
+          </div>
+          <p class="data-sample-name">DL3DV</p>
+        </div>
+        <div class="data-sample-item">
+          <div class="data-sample-frame" data-scene="dynamic_replica" onclick="loadDataSample('dynamic_replica')">
+            <img class="data-sample-pick" src="static/videos/datasample/thumbs/dynamic_replica.jpg?v=1" alt="Dynamic Replica">
+          </div>
+          <p class="data-sample-name">Dynamic Replica</p>
+        </div>
+        <div class="data-sample-item">
+          <div class="data-sample-frame" data-scene="waymo_5346_5366" onclick="loadDataSample('waymo_5346_5366')">
+            <img class="data-sample-pick" src="static/videos/datasample/thumbs/waymo_5346_5366.jpg?v=1" alt="Waymo">
+          </div>
+          <p class="data-sample-name">Waymo</p>
+        </div>
+      </div>
+      <video id="data-sample-video" src="static/videos/datasample/likeadragon8_001.mp4"
+             controls muted loop playsinline preload="none"></video>
+      <figcaption class="figure-caption">
+        From left to right: images, depths, and entity masklets.
+        Black regions in the depth map denote invalid depth.
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<!--
+<section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">Qualitative Results</h2>
+
+    <h3 class="title is-5">Entity Segmentation</h3>
+    <img class="paper-fig" src="static/images/teaser2.jpg" alt="Entity segmentation comparison">
+    <p class="figure-caption">
+      <b>Qualitative comparison of entity segmentation.</b>
+      Entity3R produces higher-quality entity masks than others, and our high-resolution (HR) design yields more accurate object boundaries.
+    </p>
+
+    <h3 class="title is-5" style="margin-top: 2rem;">Entity-colored Point Clouds</h3>
+    <img class="paper-fig" src="static/images/pc_vis.jpg" alt="Entity-colored point clouds">
+    <p class="figure-caption">
+      <b>Qualitative comparison of entity-colored point clouds.</b>
+      For each scene we show the reconstructed point cloud and the corresponding entity identities.
+      Compared with IGGT4D, Entity3R produces denser geometry with fewer holes and more accurate entity regions.
+    </p>
+  </div>
+</section>
+-->
+
+<section class="section" id="comparison-results" aria-labelledby="comparison-title">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3" id="comparison-title">Comparison Results</h2>
+    <figure class="fig-card comparison-figure hover-lift">
+      <img class="paper-fig" src="static/images/teaser2.jpg" width="2820" height="673" loading="lazy"
+           alt="Two scenes comparing input images with masks from SegVGGT, IGGT, IGGT4D, and Entity3R with and without its high-resolution branch.">
+    </figure>
+
+    <div class="fig-card comparison-data hover-lift">
+      <div class="comparison-scroll" role="region" aria-label="Scrollable comparison table" tabindex="0">
+        <table class="comparison-table" aria-label="Video entity and panoptic segmentation results and runtime">
+          <colgroup span="1"></colgroup><colgroup span="7"></colgroup><colgroup span="4"></colgroup><colgroup span="1"></colgroup>
+          <thead>
+            <tr>
+              <th scope="col" rowspan="3">Method</th>
+              <th id="entity" scope="colgroup" colspan="7">Video Entity Seg.</th>
+              <th id="panoptic" scope="colgroup" colspan="4">Video Panoptic Seg.</th>
+              <th id="runtime" scope="col" rowspan="3">Runtime <small class="runtime-note"><span>100 frames<br>@ H20 GPU</span></small></th>
+            </tr>
+            <tr>
+              <th id="ve-davis">DAVIS</th><th id="ve-vipseg" colspan="2">VIPSeg</th><th id="ve-hypersim" colspan="2">Hypersim</th><th id="ve-waymo" colspan="2">Waymo</th><th id="vp-vipseg" colspan="2">VIPSeg</th><th id="vp-waymo" colspan="2">Waymo</th>
+            </tr>
+            <tr>
+              <th scope="col" id="ve-davis-0">J &amp; F ↑</th>
+              <th scope="col" id="ve-vipseg-0">VEQ ↑</th><th scope="col" id="ve-vipseg-1">STQ<sub>EN</sub> ↑</th>
+              <th scope="col" id="ve-hypersim-0">VEQ ↑</th><th scope="col" id="ve-hypersim-1">STQ<sub>EN</sub> ↑</th>
+              <th scope="col" id="ve-waymo-0">VEQ ↑</th><th scope="col" id="ve-waymo-1">STQ<sub>EN</sub> ↑</th>
+              <th scope="col" id="vp-vipseg-0">VPQ ↑</th><th scope="col" id="vp-vipseg-1">STQ ↑</th>
+              <th scope="col" id="vp-waymo-0">VPQ ↑</th><th scope="col" id="vp-waymo-1">STQ ↑</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th id="method-0" scope="row"><a href="https://github.com/ymq2017/entitysam" target="_blank" rel="noopener noreferrer">EntitySAM</a></th>
+              <td headers="method-0 entity ve-davis ve-davis-0"><u>71.4</u></td><td headers="method-0 entity ve-vipseg ve-vipseg-0">61.4</td><td headers="method-0 entity ve-vipseg ve-vipseg-1">43.3</td><td headers="method-0 entity ve-hypersim ve-hypersim-0">10.6</td><td headers="method-0 entity ve-hypersim ve-hypersim-1">11.0</td><td headers="method-0 entity ve-waymo ve-waymo-0">24.1</td><td headers="method-0 entity ve-waymo ve-waymo-1">11.1</td>
+              <td headers="method-0 panoptic vp-vipseg vp-vipseg-0"><u>29.3</u></td><td headers="method-0 panoptic vp-vipseg vp-vipseg-1">33.2</td><td headers="method-0 panoptic vp-waymo vp-waymo-0">13.8</td><td headers="method-0 panoptic vp-waymo vp-waymo-1">6.9</td><td headers="method-0 runtime">86s</td>
+            </tr>
+            <tr>
+              <th id="method-1" scope="row"><a href="https://arxiv.org/abs/2603.19926" target="_blank" rel="noopener noreferrer">SegVGGT</a></th>
+              <td headers="method-1 entity ve-davis ve-davis-0">31.4</td><td headers="method-1 entity ve-vipseg ve-vipseg-0">26.3</td><td headers="method-1 entity ve-vipseg ve-vipseg-1">29.4</td><td headers="method-1 entity ve-hypersim ve-hypersim-0">11.8</td><td headers="method-1 entity ve-hypersim ve-hypersim-1">16.1</td><td headers="method-1 entity ve-waymo ve-waymo-0">8.3</td><td headers="method-1 entity ve-waymo ve-waymo-1">11.2</td>
+              <td headers="method-1 panoptic vp-vipseg vp-vipseg-0">13.9</td><td headers="method-1 panoptic vp-vipseg vp-vipseg-1">20.5</td><td headers="method-1 panoptic vp-waymo vp-waymo-0">3.8</td><td headers="method-1 panoptic vp-waymo vp-waymo-1">6.2</td><td headers="method-1 runtime">21s</td>
+            </tr>
+            <tr>
+              <th id="method-2" scope="row"><a href="https://arxiv.org/abs/2510.22706" target="_blank" rel="noopener noreferrer">IGGT</a></th>
+              <td headers="method-2 entity ve-davis ve-davis-0">37.0</td><td headers="method-2 entity ve-vipseg ve-vipseg-0">44.5</td><td headers="method-2 entity ve-vipseg ve-vipseg-1">41.2</td><td headers="method-2 entity ve-hypersim ve-hypersim-0">11.2</td><td headers="method-2 entity ve-hypersim ve-hypersim-1">17.4</td><td headers="method-2 entity ve-waymo ve-waymo-0">11.9</td><td headers="method-2 entity ve-waymo ve-waymo-1">10.5</td>
+              <td headers="method-2 panoptic vp-vipseg vp-vipseg-0">21.3</td><td headers="method-2 panoptic vp-vipseg vp-vipseg-1">28.7</td><td headers="method-2 panoptic vp-waymo vp-waymo-0">8.2</td><td headers="method-2 panoptic vp-waymo vp-waymo-1">5.2</td><td headers="method-2 runtime">OOM</td>
+            </tr>
+            <tr>
+              <th id="method-3" scope="row"><a href="https://arxiv.org/abs/2607.19228" target="_blank" rel="noopener noreferrer">IGGT4D</a></th>
+              <td headers="method-3 entity ve-davis ve-davis-0">59.9</td><td headers="method-3 entity ve-vipseg ve-vipseg-0">58.1</td><td headers="method-3 entity ve-vipseg ve-vipseg-1">48.1</td><td headers="method-3 entity ve-hypersim ve-hypersim-0"><u>24.7</u></td><td headers="method-3 entity ve-hypersim ve-hypersim-1"><u>28.0</u></td><td headers="method-3 entity ve-waymo ve-waymo-0">27.1</td><td headers="method-3 entity ve-waymo ve-waymo-1">17.5</td>
+              <td headers="method-3 panoptic vp-vipseg vp-vipseg-0">27.8</td><td headers="method-3 panoptic vp-vipseg vp-vipseg-1">35.2</td><td headers="method-3 panoptic vp-waymo vp-waymo-0">15.2</td><td headers="method-3 panoptic vp-waymo vp-waymo-1">10.7</td><td headers="method-3 runtime">36s</td>
+            </tr>
+            <tr>
+              <th id="method-4" scope="row">Ours (w/o HR branch)</th>
+              <td headers="method-4 entity ve-davis ve-davis-0">66.5</td><td headers="method-4 entity ve-vipseg ve-vipseg-0"><u>63.7</u></td><td headers="method-4 entity ve-vipseg ve-vipseg-1"><u>49.5</u></td><td headers="method-4 entity ve-hypersim ve-hypersim-0">22.8</td><td headers="method-4 entity ve-hypersim ve-hypersim-1">22.7</td><td headers="method-4 entity ve-waymo ve-waymo-0"><u>27.9</u></td><td headers="method-4 entity ve-waymo ve-waymo-1"><u>17.7</u></td>
+              <td headers="method-4 panoptic vp-vipseg vp-vipseg-0">28.7</td><td headers="method-4 panoptic vp-vipseg vp-vipseg-1"><u>36.4</u></td><td headers="method-4 panoptic vp-waymo vp-waymo-0"><u>16.0</u></td><td headers="method-4 panoptic vp-waymo vp-waymo-1"><u>11.9</u></td><td headers="method-4 runtime"><strong>9s</strong></td>
+            </tr>
+            <tr>
+              <th id="method-5" scope="row">Ours</th>
+              <td headers="method-5 entity ve-davis ve-davis-0"><strong>78.9</strong></td><td headers="method-5 entity ve-vipseg ve-vipseg-0"><strong>71.2</strong></td><td headers="method-5 entity ve-vipseg ve-vipseg-1"><strong>53.6</strong></td><td headers="method-5 entity ve-hypersim ve-hypersim-0"><strong>34.3</strong></td><td headers="method-5 entity ve-hypersim ve-hypersim-1"><strong>31.6</strong></td><td headers="method-5 entity ve-waymo ve-waymo-0"><strong>40.3</strong></td><td headers="method-5 entity ve-waymo ve-waymo-1"><strong>22.9</strong></td>
+              <td headers="method-5 panoptic vp-vipseg vp-vipseg-0"><strong>31.7</strong></td><td headers="method-5 panoptic vp-vipseg vp-vipseg-1"><strong>40.0</strong></td><td headers="method-5 panoptic vp-waymo vp-waymo-0"><strong>20.8</strong></td><td headers="method-5 panoptic vp-waymo vp-waymo-1"><strong>16.0</strong></td><td headers="method-5 runtime"><u>19s</u></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="key-highlights" aria-labelledby="highlights-title">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3" id="highlights-title">Key Highlights</h2>
+    <ul class="highlight-grid">
+      <li class="highlight-card hover-lift">
+        <img class="highlight-icon" src="static/images/highlights/entity.svg" width="48" height="48" alt="">
+        <h3>Class-agnostic 3D/4D entity understanding</h3>
+        <p>We present Entity3R, an end-to-end geometric foundation model that jointly predicts camera poses, depth, and class-agnostic entity masks. It fuses global scene context from a low-resolution geometry transformer with fine-grained features from a per-frame high-resolution (HR) branch. Learned global object queries then decode masks that stay consistent across views and time without clustering.</p>
+      </li>
+      <li class="highlight-card hover-lift">
+        <img class="highlight-icon" src="static/images/highlights/chunks.svg" width="48" height="48" alt="">
+        <h3>Chunkwise object decoding for long sequences</h3>
+        <p>At inference, the decoder reuses its object queries in each chunk and matches entity IDs across chunks. This recovers more entities than a single pass can cover and extends the tested sequence length from <strong>400 to 1,200 frames</strong> on a 96 GB H20 GPU without retraining.</p>
+      </li>
+      <li class="highlight-card hover-lift">
+        <img class="highlight-icon" src="static/images/highlights/world.svg" width="48" height="48" alt="">
+        <h3>EntityWorld dataset</h3>
+        <p>EntityWorld combines existing geometry datasets with newly captured footage from photorealistic games. It brings together <strong>360K sequences</strong> and <strong>84.8M frames</strong> with camera, depth, and class-agnostic mask annotations. An automatic pipeline generates and tracks entity masks where labels are unavailable.</p>
+      </li>
+      <li class="highlight-card hover-lift">
+        <img class="highlight-icon" src="static/images/highlights/target.svg" width="48" height="48" alt="">
+        <h3>State of the art performance</h3>
+        <p>Entity3R leads all reported video entity and panoptic segmentation metrics in our comparisons, including <strong>78.9 J &amp; F on DAVIS</strong>. It remains competitive with leading geometry models on camera pose, video depth, and point map estimation.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="bibtex">
+  <div class="container is-max-desktop content">
+    <h2 class="title is-3">BibTeX</h2>
+    <div class="bibtex-card hover-lift">
+      <div class="bibtex-toolbar">
+        <button class="bibtex-copy" type="button" aria-controls="bibtex-entry">
+          <svg aria-hidden="true" focusable="false" width="0.875em" height="1em" viewBox="0 0 448 512" fill="currentColor"><path d="M320 448v40c0 13.255-10.745 24-24 24H24c-13.255 0-24-10.745-24-24V120c0-13.255 10.745-24 24-24h72v296c0 30.879 25.121 56 56 56h168zm0-344V0H152c-13.255 0-24 10.745-24 24v368c0 13.255 10.745 24 24 24h272c13.255 0 24-10.745 24-24V128H344c-13.2 0-24-10.8-24-24zm120.971-31.029L375.029 7.029A24 24 0 0 0 358.059 0H352v96h96v-6.059a24 24 0 0 0-7.029-16.97z"/></svg>
+          <span aria-live="polite">Copy</span>
+        </button>
+      </div>
+      <pre><code id="bibtex-entry">@misc{liu2026entity3rendtoendentityawaregeometric,
+  title={Entity3R: An End-to-End Entity-Aware Geometric Foundation Model},
+  author={Jinfeng Liu and Runsong Zhu and Wei Yin and Xiaoyang Guo and Yanqi Bao and Weiqiang Ren and Qian Zhang and Zhengqing Chen and Dan Xu},
+  year={2026},
+  eprint={2611.35909},
+  archivePrefix={arXiv},
+  primaryClass={cs.CV},
+  url={https://arxiv.org/abs/2611.35909},
+}</code></pre>
+    </div>
+  </div>
+</section>
+
+<!--
+<section class="section" id="code">
+  <div class="container is-max-desktop content">
+    <h2 class="title is-3">Code &amp; Data</h2>
+    <p>
+      Code and EntityWorld release links will be added after the review period.
+      Local paper PDF:
+      <a href="./static/paper.pdf" target="_blank"><code>static/paper.pdf</code></a>.
+      Official figures live under
+      <a href="./static/images/"><code>static/images/</code></a>
+      (<code>teaser.pdf</code>, <code>overview.pdf</code>, <code>entityworld.pdf</code>, …).
+    </p>
+  </div>
+</section>
+-->
+
+</div>
+<section class="section" id="interactive-viewer" aria-labelledby="viewer-title" tabindex="-1">
+  <div class="container is-max-desktop">
+    <h1 class="title is-3" id="viewer-title">Interactive Viewer</h1>
     <p class="section-note">Choose a scene and explore the scene with your mouse and keyboard.</p>
     <div class="mv-block">
-    <div class="mv-panel">
+    <div class="mv-panel" id="viewer-controls" tabindex="-1">
       <div class="mv-row">
         <span class="mv-label">Points:</span>
         <button type="button" data-points="all">All</button>
@@ -810,9 +1125,9 @@
     <div class="mv-scenes">
     <p class="scene-legend"><span class="swatch"></span>Dynamic <span class="swatch static"></span>Static</p>
     <div class="load">
-      <img alt="horsejump-high" class="is-selected"
+      <img loading="lazy" alt="horsejump-high" class="is-selected"
            data-scene="horsejump-high"
-           data-packv="4"
+           data-packv="5"
            data-video="static/megaview/horsejump-high/input.mp4?v=6"
            data-show_points="points"
            data-other_points="points"
@@ -848,7 +1163,7 @@
            data-cmp-right-mask="static/megaview/horsejump-high/ours_mask.mp4?v=6"
            data-cmp-right-label="Ours"
            src="static/megaview/horsejump-high/thumb.png?v=4">
-      <img alt="breakdance"
+      <img loading="lazy" alt="breakdance"
            data-scene="breakdance"
            data-packv="7"
            data-video="static/megaview/breakdance/input.mp4?v=3"
@@ -886,7 +1201,7 @@
            data-cmp-right-mask="static/megaview/breakdance/ours_mask.mp4?v=8"
            data-cmp-right-label="Ours"
            src="static/megaview/breakdance/thumb.png?v=1">
-      <img alt="lady-running"
+      <img loading="lazy" alt="lady-running"
            data-scene="lady-running"
            data-packv="3"
            data-video="static/megaview/lady-running/input.mp4?v=6"
@@ -924,7 +1239,7 @@
            data-cmp-right-mask="static/megaview/lady-running/ours_mask.mp4?v=7"
            data-cmp-right-label="Ours"
            src="static/megaview/lady-running/thumb.png?v=2">
-      <img alt="stunt"
+      <img loading="lazy" alt="stunt"
            data-scene="stunt"
            data-packv="1"
            data-video="static/megaview/stunt/input.mp4?v=2"
@@ -962,7 +1277,7 @@
            data-cmp-right-mask="static/megaview/stunt/ours_mask.mp4?v=2"
            data-cmp-right-label="Ours"
            src="static/megaview/stunt/thumb.png?v=1">
-      <img alt="lindy-hop"
+      <img loading="lazy" alt="lindy-hop"
            data-scene="lindy-hop"
            data-packv="2"
            data-video="static/megaview/lindy-hop/input.mp4?v=2"
@@ -1000,7 +1315,7 @@
            data-cmp-right-mask="static/megaview/lindy-hop/ours_mask.mp4?v=2"
            data-cmp-right-label="Ours"
            src="static/megaview/lindy-hop/thumb.png?v=1">
-      <img alt="car-roundabout"
+      <img loading="lazy" alt="car-roundabout"
            data-scene="car-roundabout"
            data-packv="4"
            data-video="static/megaview/car-roundabout/input.mp4?v=2"
@@ -1038,7 +1353,7 @@
            data-cmp-right-mask="static/megaview/car-roundabout/ours_mask.mp4?v=4"
            data-cmp-right-label="Ours"
            src="static/megaview/car-roundabout/thumb.png?v=1">
-      <img alt="Waymo"
+      <img loading="lazy" alt="Waymo"
            data-scene="waymo"
            data-video="static/megaview/waymo/input.mp4?v=3"
            data-show_points="points"
@@ -1075,7 +1390,7 @@
            data-cmp-right-mask="static/megaview/waymo/ours_mask.mp4?v=3"
            data-cmp-right-label="Ours"
            src="static/megaview/waymo/thumb.png">
-      <img alt="place-can-basket"
+      <img loading="lazy" alt="place-can-basket"
            data-scene="place-can-basket"
            data-packv="2"
            data-video="static/megaview/place-can-basket/input.mp4?v=4"
@@ -1113,7 +1428,7 @@
            data-cmp-right-mask="static/megaview/place-can-basket/ours_mask.mp4?v=4"
            data-cmp-right-label="Ours"
            src="static/megaview/place-can-basket/thumb.png?v=1">
-      <img alt="bonn"
+      <img loading="lazy" alt="bonn"
            data-scene="bonn"
            data-packv="1"
            data-video="static/megaview/bonn/input.mp4?v=4"
@@ -1151,7 +1466,7 @@
            data-cmp-right-mask="static/megaview/bonn/ours_mask.mp4?v=3"
            data-cmp-right-label="Ours"
            src="static/megaview/bonn/thumb.png?v=1">
-      <img alt="living-room" class="is-static"
+      <img loading="lazy" alt="living-room" class="is-static"
            data-scene="living-room"
            data-video="static/megaview/living-room/input.mp4?v=2"
            data-show_points="points"
@@ -1189,7 +1504,7 @@
            data-cmp-right-mask="static/megaview/living-room/mask.mp4?v=2"
            data-cmp-right-label="Ours"
            src="static/megaview/living-room/thumb.png">
-      <img alt="bedroom" class="is-static"
+      <img loading="lazy" alt="bedroom" class="is-static"
            data-scene="bedroom"
            data-video="static/megaview/bedroom/input.mp4?v=5"
            data-packv="2"
@@ -1228,7 +1543,7 @@
            data-cmp-right-mask="static/megaview/bedroom/mask.mp4?v=6"
            data-cmp-right-label="Ours"
            src="static/megaview/bedroom/thumb.png?v=2">
-      <img alt="kitchen" class="is-static"
+      <img loading="lazy" alt="kitchen" class="is-static"
            data-scene="kitchen"
            data-video="static/megaview/kitchen/input.mp4?v=5"
            data-packv="4"
@@ -1267,7 +1582,7 @@
            data-cmp-right-mask="static/megaview/kitchen/mask.mp4?v=6"
            data-cmp-right-label="Ours"
            src="static/megaview/kitchen/thumb.png?v=3">
-      <img alt="krustykrab" class="is-static"
+      <img loading="lazy" alt="krustykrab" class="is-static"
            data-scene="krustykrab"
            data-video="static/megaview/krustykrab/input.mp4?v=1"
            data-show_points="points"
@@ -1304,7 +1619,7 @@
            data-cmp-right-mask="static/megaview/krustykrab/ours_mask.mp4?v=1"
            data-cmp-right-label="Ours"
            src="static/megaview/krustykrab/thumb.png">
-      <img alt="chop-suey" class="is-static"
+      <img loading="lazy" alt="chop-suey" class="is-static"
            data-scene="chop-suey"
            data-video="static/megaview/chop-suey/input.mp4?v=1"
            data-show_points="points"
@@ -1385,11 +1700,11 @@
     <div class="mv-stage">
     <div id="interactive">
       <canvas id="megaview"></canvas>
-      <video id="input-video"
+      <div class="mv-input-slot"><video id="input-video"
              muted
              playsinline
              loop
-             preload="auto"></video>
+             preload="auto"></video></div>
       <div id="glfailed">This demo needs WebGL2.</div>
       <div id="loading" role="status">Loading...</div>
       <progress id="scene-load-progress" aria-label="Point cloud scene loading" max="100" hidden></progress>
@@ -1403,8 +1718,8 @@
         </div>
       </div>
     <div class="cmp-grid">
-      <video muted loop playsinline></video>
-      <video muted loop playsinline></video>
+      <div class="cmp-video-slot"><video muted loop playsinline></video></div>
+      <div class="cmp-video-slot"><video muted loop playsinline></video></div>
       <div class="cmp-collabel">IGGT4D</div>
       <div class="cmp-collabel">Ours</div>
     </div>
@@ -1416,185 +1731,120 @@
   </div>
 </section>
 
-<section class="section" id="abstract" aria-labelledby="abstract-title">
-  <div class="container is-max-desktop">
-    <div class="fig-card">
-      <img class="paper-fig" src="static/images/teaser.jpg" alt="Entity3R teaser (Figure 1)">
-      <div class="abstract-copy">
-        <h2 class="title is-3" id="abstract-title">Abstract</h2>
-        <div class="content has-text-justified">
-          <p>
-            Class-agnostic 3D entity understanding aims to recover open-world entity identities with basic scene geometry from multi-view images or videos.
-            Recent state-of-the-art methods built on instance-grounded geometric foundation models rely on hyperparameter-sensitive clustering to decode objects, which makes entity mask inference unreliable and costly.
-            They also inherit the low native resolution of geometry transformers, limiting fine-grained entity perception.
-            We present <b>Entity3R</b>, an end-to-end, entity-aware 3D/4D geometric foundation model.
-            Entity3R extracts high-resolution geometry-instance representations with a dual-branch backbone, and decodes 3D/4D-consistent entity masks through learnable global object queries that interact with frame-level instance features.
-            This design enables accurate and efficient 3D entity segmentation without post-hoc clustering.
-            We further introduce a training-free, chunk-wise decoding strategy that allows Entity3R to decode more entities than its query budget and to process longer input sequences.
-            To train Entity3R, we build <b>EntityWorld</b>, a large-scale corpus for joint geometry and instance learning, containing 360K sequences and 84.8M frames drawn from existing geometric datasets and newly collected photorealistic game data.
-            Entity masklets are generated at scale by an automatic annotation pipeline.
-            Trained on EntityWorld, Entity3R achieves state-of-the-art performance on both entity segmentation and geometric reconstruction benchmarks.
-          </p>
+<section id="dataset" tabindex="-1" aria-labelledby="dataset-title">
+  <header class="ew-cover" id="rgb-preview">
+    <video id="ew-cover-film" loop muted playsinline preload="none" aria-hidden="true"
+           poster="static/videos/dataset-rgb/entityworld-mosaic.webp?v=7"
+           src="static/videos/dataset-rgb/entityworld-mosaic.mp4?v=7"></video>
+    <div class="ew-cover-copy">
+      <h1 class="ew-cover-name" id="dataset-title">
+        <img src="static/images/entityworld-ink.svg?v=3" width="552" height="151" alt="EntityWorld">
+      </h1>
+      <dl class="ew-cover-stats">
+        <div><dt>84.8M</dt><dd>Annotated Frames</dd></div>
+        <div><dt>360K</dt><dd>Sequences</dd></div>
+        <div><dt>Open-domain</dt><dd>Indoor / Outdoor · Static / Dynamic · Real / Synthetic</dd></div>
+      </dl>
+    </div>
+    <button class="ew-motion-key" type="button" aria-controls="ew-cover-film">Play or pause background</button>
+  </header>
+  <section class="section" id="samples" aria-labelledby="dataset-samples-title">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3" id="dataset-samples-title">Data Samples</h2>
+      <div class="fig-card data-sample-card">
+        <p class="data-sample-hint">Click an image to switch scenes.</p>
+        <div class="ew-scene-carousel">
+          <button class="ew-scene-arrow" type="button" data-scene-step="-3" aria-controls="scene-gallery" aria-label="Show previous three scenes" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
+          </button>
+          <div class="ew-scene-strip" id="scene-gallery" role="group" aria-label="Choose a scene"><div class="ew-scene-track"></div></div>
+          <button class="ew-scene-arrow" type="button" data-scene-step="3" aria-controls="scene-gallery" aria-label="Show next three scenes" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+          </button>
+        </div>
+        <figure class="ew-scene-preview">
+          <video id="dataset-sample-video" aria-label="Like a Dragon 8" width="1940" height="360" controls muted loop playsinline preload="none"></video>
+          <figcaption class="figure-caption">From left to right: RGB images, depth maps, and entity masklets. Black regions indicate invalid depth.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="overview">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3">Mask Annotation &amp; Data Statistics</h2>
+      <p class="section-note">
+        We propose an automatic annotation pipeline for scalable entity masklet generation. Specifically, given RGB frames, we initialize entity mask proposals using <a href="https://arxiv.org/abs/2211.05776" target="_blank" rel="noopener noreferrer">CropFormer</a> on the first frame, which can produce high-quality entity masks on an image without over-/under-segmentation. We then propagate the proposals temporally with <a href="https://arxiv.org/abs/2408.00714" target="_blank" rel="noopener noreferrer">SAM2</a>. At each frame, we re-detect entities in the uncovered regions with CropFormer, while using an optical flow model, <a href="https://arxiv.org/abs/2003.12039" target="_blank" rel="noopener noreferrer">RAFT</a>, to determine whether a re-detected entity corresponds to a lost SAM2 track or a newly appearing object. We also use RAFT to detect large propagation jumps between adjacent frames, which may indicate an abrupt scene change. In such cases, we split the sequence at the jump and start a new clip from this frame, repeating the above procedure. We finally drop the sequences with less than 24 frames.
+      </p>
+      <div class="ew-overview-card hover-lift">
+        <img loading="lazy" src="static/images/entityworld.jpg" alt="EntityWorld annotation pipeline and dataset statistics">
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="data-composition" aria-labelledby="data-composition-title">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3" id="data-composition-title">Data Composition</h2>
+      <div class="fig-card hover-lift">
+        <div class="comparison-scroll" role="region" aria-label="Scrollable data composition table" tabindex="0">
+          <table class="comparison-table composition-table" aria-label="EntityWorld dataset composition">
+            <thead><tr><th scope="col">Dataset</th><th scope="col">Scene Type</th><th scope="col">Dynamic</th><th scope="col">Real</th><th scope="col">Entity Masks</th><th scope="col"># Frames</th><th scope="col"># Seqs</th></tr></thead>
+            <tbody>
+            <tr><th scope="row">Mapillary <span class="composition-ref">(Mapillary, 2025)</span></th><td>Outdoor-urban</td><td>Dynamic</td><td>Real</td><td>Annotated</td><td>34K</td><td>580</td></tr>
+            <tr><th scope="row">Waymo <span class="composition-ref">(Sun et al., 2020)</span></th><td>Outdoor-urban</td><td>Dynamic</td><td>Real</td><td>Annotated</td><td>703K</td><td>9.72K</td></tr>
+            <tr><th scope="row">VirtualKITTI2 <span class="composition-ref">(Cabon et al., 2020)</span></th><td>Outdoor-urban</td><td>Dynamic</td><td>Synthetic</td><td>Provided</td><td>42.5K</td><td>100</td></tr>
+            <tr><th scope="row">MatrixCity <span class="composition-ref">(Li et al., 2023)</span></th><td>Outdoor-urban</td><td>Dynamic</td><td>Synthetic</td><td>Annotated</td><td>516K</td><td>5.18K</td></tr>
+            <tr><th scope="row">ScanNet++ <span class="composition-ref">(Yeshwanth et al., 2023)</span></th><td>Indoor</td><td>Static</td><td>Real</td><td>Annotated</td><td>1.7M</td><td>14.9K</td></tr>
+            <tr><th scope="row">HOI4D <span class="composition-ref">(Liu et al., 2022)</span></th><td>Indoor</td><td>Dynamic</td><td>Real</td><td>Annotated</td><td>891K</td><td>2.95K</td></tr>
+            <tr><th scope="row">Hypersim <span class="composition-ref">(Roberts et al., 2021)</span></th><td>Indoor</td><td>Static</td><td>Synthetic</td><td>Provided</td><td>66.8K</td><td>690</td></tr>
+            <tr><th scope="row">Aria Synthetic Env. <span class="composition-ref">(Pan et al., 2023)</span></th><td>Indoor</td><td>Static</td><td>Synthetic</td><td>Provided</td><td>58.1M</td><td>100K</td></tr>
+            <tr><th scope="row">PointOdyssey <span class="composition-ref">(Zheng et al., 2023)</span></th><td>Indoor</td><td>Dynamic</td><td>Synthetic</td><td>Provided</td><td>106.5K</td><td>358</td></tr>
+            <tr><th scope="row">Dynamic Replica <span class="composition-ref">(Karaev et al., 2023)</span></th><td>Indoor</td><td>Dynamic</td><td>Synthetic</td><td>Annotated</td><td>300.6K</td><td>1K</td></tr>
+            <tr><th scope="row">Infinigen <span class="composition-ref">(Raistrick et al., 2024)</span></th><td>Indoor</td><td>Static</td><td>Synthetic</td><td>Provided</td><td>146K</td><td>1.46K</td></tr>
+            <tr><th scope="row">WildRGBD <span class="composition-ref">(Xia et al., 2024)</span></th><td>Object-centric</td><td>Static</td><td>Real</td><td>Annotated</td><td>1.41M</td><td>7.84K</td></tr>
+            <tr><th scope="row">Co3Dv2 <span class="composition-ref">(Reizenstein et al., 2021)</span></th><td>Object-centric</td><td>Static</td><td>Real</td><td>Annotated</td><td>2.65M</td><td>32.8K</td></tr>
+            <tr><th scope="row">Kubric <span class="composition-ref">(Greff et al., 2022)</span></th><td>Object-centric</td><td>Dynamic</td><td>Synthetic</td><td>Provided</td><td>135.1K</td><td>5.63K</td></tr>
+            <tr><th scope="row">MapFree <span class="composition-ref">(Arnold et al., 2022)</span></th><td>Mixed</td><td>Dynamic</td><td>Real</td><td>Annotated</td><td>504.4K</td><td>2.78K</td></tr>
+            <tr><th scope="row">DL3DV <span class="composition-ref">(Ling et al., 2024)</span></th><td>Mixed</td><td>Static</td><td>Real</td><td>Annotated</td><td>2.06M</td><td>19.4K</td></tr>
+            <tr><th scope="row">TartanAir <span class="composition-ref">(Wang et al., 2020)</span></th><td>Mixed</td><td>Dynamic</td><td>Synthetic</td><td>Provided</td><td>306.6K</td><td>369</td></tr>
+            <tr><th scope="row">OmniWorld-Game <span class="composition-ref">(Zhou et al., 2026)</span></th><td>Mixed</td><td>Dynamic</td><td>Synthetic</td><td>Annotated</td><td>813.5K</td><td>11.5K</td></tr>
+            <tr><th scope="row">EntityWorld-Game</th><td>Mixed</td><td>Dynamic</td><td>Synthetic</td><td>Annotated</td><td>14.3M</td><td>143K</td></tr>
+            </tbody>
+            <tfoot><tr><th scope="row">EntityWorld</th><td>–</td><td>–</td><td>–</td><td>–</td><td>84.8M</td><td>360K</td></tr></tfoot>
+          </table>
         </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-
-
-<section class="section" id="method">
-  <div class="container is-max-desktop">
-    <h2 class="title is-3">Method Overview</h2>
-    <div class="fig-card hover-lift">
-      <img class="paper-fig" src="static/images/overview.jpg" alt="Entity3R overview">
-    </div>
-    <p class="figure-caption">
-      <b>Overview of Entity3R.</b>
-      We achieve 3D class-agnostic entity understanding with geometric reconstruction in an end-to-end manner.
-      Fine-grained geometry-instance representation is first extracted from high-resolution inputs using a dual-branch backbone.
-      Then, the representation is fed into dense prediction heads for high-resolution depth and instance maps.
-      Learnable object queries are updated in the entity decoder by alternately attending to the cross-view consistent instance features, and are decoded into class-agnostic entity masklets.
-      We also propose a chunk-wise object decoding strategy as a memory-efficient plug-in for boosting inference scalability.
-    </p>
-  </div>
-</section>
-
-<section class="section" id="entityworld">
-  <div class="container is-max-desktop">
-    <h2 class="title is-3">EntityWorld Dataset</h2>
-    <div class="stat-row">
-      <div class="stat-card">
-        <div class="stat-num">84.8M</div>
-        <div class="stat-label">Annotated Frames</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-num">360K</div>
-        <div class="stat-label">Sequences</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-num">Open-domain</div>
-        <div class="stat-label">Indoor / Outdoor · Static / Dynamic · Real / Synthetic</div>
-      </div>
-    </div>
-    <div class="fig-card hover-lift" style="margin-top: 1.25rem;">
-      <img class="paper-fig" src="static/images/entityworld.jpg" alt="EntityWorld annotation pipeline and statistics">
-    </div>
-
-    <figure class="fig-card data-sample-card" aria-labelledby="data-samples-title">
-      <h3 class="title is-5" id="data-samples-title">Data Samples</h3>
-      <p class="data-sample-hint">Click an image to switch scenes.</p>
-      <div class="data-sample-row">
-        <div class="data-sample-item">
-          <div class="data-sample-frame is-selected" data-scene="likeadragon8_001" onclick="loadDataSample('likeadragon8_001')">
-            <img class="data-sample-pick" src="static/videos/datasample/thumbs/likeadragon8_001.jpg?v=1" alt="EntityWorld-Game">
-          </div>
-          <p class="data-sample-name">EntityWorld-Game</p>
+  <section class="section" id="dataset-bibtex">
+    <div class="container is-max-desktop content">
+      <h2 class="title is-3">BibTeX</h2>
+      <div class="bibtex-card hover-lift">
+        <div class="bibtex-toolbar">
+          <button class="bibtex-copy" type="button" aria-controls="dataset-bibtex-entry">
+            <svg aria-hidden="true" focusable="false" width="0.875em" height="1em" viewBox="0 0 448 512" fill="currentColor"><path d="M320 448v40c0 13.255-10.745 24-24 24H24c-13.255 0-24-10.745-24-24V120c0-13.255 10.745-24 24-24h72v296c0 30.879 25.121 56 56 56h168zm0-344V0H152c-13.255 0-24 10.745-24 24v368c0 13.255 10.745 24 24 24h272c13.255 0 24-10.745 24-24V128H344c-13.2 0-24-10.8-24-24zm120.971-31.029L375.029 7.029A24 24 0 0 0 358.059 0H352v96h96v-6.059a24 24 0 0 0-7.029-16.97z"/></svg>
+            <span aria-live="polite">Copy</span>
+          </button>
         </div>
-        <div class="data-sample-item">
-          <div class="data-sample-frame" data-scene="ff7remake" onclick="loadDataSample('ff7remake')">
-            <img class="data-sample-pick" src="static/videos/datasample/thumbs/ff7remake.jpg?v=1" alt="EntityWorld-Game">
-          </div>
-          <p class="data-sample-name">EntityWorld-Game</p>
-        </div>
-        <div class="data-sample-item">
-          <div class="data-sample-frame" data-scene="witcher3" onclick="loadDataSample('witcher3')">
-            <img class="data-sample-pick" src="static/videos/datasample/thumbs/witcher3.jpg?v=1" alt="EntityWorld-Game">
-          </div>
-          <p class="data-sample-name">EntityWorld-Game</p>
-        </div>
-        <div class="data-sample-item">
-          <div class="data-sample-frame" data-scene="dl3dv" onclick="loadDataSample('dl3dv')">
-            <img class="data-sample-pick" src="static/videos/datasample/thumbs/dl3dv.jpg?v=1" alt="DL3DV">
-          </div>
-          <p class="data-sample-name">DL3DV</p>
-        </div>
-        <div class="data-sample-item">
-          <div class="data-sample-frame" data-scene="dynamic_replica" onclick="loadDataSample('dynamic_replica')">
-            <img class="data-sample-pick" src="static/videos/datasample/thumbs/dynamic_replica.jpg?v=1" alt="Dynamic Replica">
-          </div>
-          <p class="data-sample-name">Dynamic Replica</p>
-        </div>
-        <div class="data-sample-item">
-          <div class="data-sample-frame" data-scene="waymo_5346_5366" onclick="loadDataSample('waymo_5346_5366')">
-            <img class="data-sample-pick" src="static/videos/datasample/thumbs/waymo_5346_5366.jpg?v=1" alt="Waymo">
-          </div>
-          <p class="data-sample-name">Waymo</p>
-        </div>
-      </div>
-      <video id="data-sample-video" src="static/videos/datasample/likeadragon8_001.mp4"
-             controls autoplay muted loop playsinline preload="auto"></video>
-      <figcaption class="figure-caption">
-        From left to right: images, depths, and entity masklets.
-        Black regions in the depth map denote invalid depth.
-      </figcaption>
-    </figure>
-  </div>
-</section>
-
-<!--
-<section class="section">
-  <div class="container is-max-desktop">
-    <h2 class="title is-3">Qualitative Results</h2>
-
-    <h3 class="title is-5">Entity Segmentation</h3>
-    <img class="paper-fig" src="static/images/teaser2.jpg" alt="Entity segmentation comparison">
-    <p class="figure-caption">
-      <b>Qualitative comparison of entity segmentation.</b>
-      Entity3R produces higher-quality entity masks than others, and our high-resolution (HR) design yields more accurate object boundaries.
-    </p>
-
-    <h3 class="title is-5" style="margin-top: 2rem;">Entity-colored Point Clouds</h3>
-    <img class="paper-fig" src="static/images/pc_vis.jpg" alt="Entity-colored point clouds">
-    <p class="figure-caption">
-      <b>Qualitative comparison of entity-colored point clouds.</b>
-      For each scene we show the reconstructed point cloud and the corresponding entity identities.
-      Compared with IGGT4D, Entity3R produces denser geometry with fewer holes and more accurate entity regions.
-    </p>
-  </div>
-</section>
--->
-
-<!-- <section class="section">
-  <div class="container is-max-desktop">
-    <h2 class="title is-3">Highlights</h2>
-    <div class="highlight-box content">
-      <ul>
-        <li><b>End-to-end entity decoding</b> with learnable object queries — no clustering hyperparameters.</li>
-        <li><b>Dual-branch HR/LR design</b> for fine-grained entity perception while keeping geometry transformers efficient.</li>
-        <li><b>Training-free chunk-wise decoding</b> for longer sequences and more entities than the query budget.</li>
-        <li><b>EntityWorld</b>: ~84.8M frames / 360K sequences with cameras, depths, and class-agnostic entity masklets.</li>
-        <li><b>SOTA</b> on both entity segmentation and geometric reconstruction benchmarks.</li>
-      </ul>
-    </div>
-  </div>
-</section> -->
-
-<section class="section" id="bibtex">
-  <div class="container is-max-desktop content">
-    <h2 class="title is-3">BibTeX</h2>
-    <div class="bibtex-card">
-      <div class="bibtex-toolbar">
-        <button class="bibtex-copy" type="button" aria-controls="bibtex-entry">
-          <span class="fas fa-copy" aria-hidden="true"></span>
-          <span aria-live="polite">Copy</span>
-        </button>
-      </div>
-      <pre><code id="bibtex-entry">@inproceedings{entity3r2027,
-  title     = {Entity3R: An End-to-End Entity-Aware Geometric Foundation Model},
-  author    = {Jinfeng Liu and Runsong Zhu and Wei Yin and Xiaoyang Guo and Yanqi Bao and Weiqiang Ren and Qian Zhang and Zhengqing Chen and Dan Xu},
-  booktitle = {xxx},
-  year      = {2027}
+        <pre><code id="dataset-bibtex-entry">@misc{liu2026entity3rendtoendentityawaregeometric,
+  title={Entity3R: An End-to-End Entity-Aware Geometric Foundation Model},
+  author={Jinfeng Liu and Runsong Zhu and Wei Yin and Xiaoyang Guo and Yanqi Bao and Weiqiang Ren and Qian Zhang and Zhengqing Chen and Dan Xu},
+  year={2026},
+  eprint={2611.35909},
+  archivePrefix={arXiv},
+  primaryClass={cs.CV},
+  url={https://arxiv.org/abs/2611.35909},
 }</code></pre>
+      </div>
     </div>
-  </div>
+  </section>
 </section>
-
+</main>
 <script>
-  (() => {
-    const button = document.querySelector('.bibtex-copy');
+  for (const button of document.querySelectorAll('.bibtex-copy')) {
     const label = button.querySelector('[aria-live]');
-    const entry = document.getElementById('bibtex-entry');
+    const entry = document.getElementById(button.getAttribute('aria-controls'));
     let resetLabel;
 
     button.addEventListener('click', async () => {
@@ -1637,28 +1887,10 @@
       label.textContent = copied ? 'Copied!' : 'Selected for copying';
       resetLabel = setTimeout(() => { label.textContent = 'Copy'; }, 2200);
     });
-  })();
+  }
 </script>
-
-<!--
-<section class="section" id="code">
-  <div class="container is-max-desktop content">
-    <h2 class="title is-3">Code &amp; Data</h2>
-    <p>
-      Code and EntityWorld release links will be added after the review period.
-      Local paper PDF:
-      <a href="./static/paper.pdf" target="_blank"><code>static/paper.pdf</code></a>.
-      Official figures live under
-      <a href="./static/images/"><code>static/images/</code></a>
-      (<code>teaser.pdf</code>, <code>overview.pdf</code>, <code>entityworld.pdf</code>, …).
-    </p>
-  </div>
-</section>
--->
-
-</main>
 <footer class="footer">
-  <div class="container">
+  <div class="container is-max-desktop">
     <div class="content has-text-centered">
       <p>
         Template adapted from <a href="https://github.com/nerfies/nerfies.github.io" target="_blank" rel="noopener noreferrer">Nerfies</a>.
@@ -1668,12 +1900,28 @@
   </div>
 </footer>
 
-<script src="static/js/megaview.js?v=62"></script>
+<script src="static/js/megaview.js?v=65"></script>
 <script>
+  const samplePreview = document.getElementById('data-sample-video');
+  if ('IntersectionObserver' in window) {
+    let resumePreview = true;
+    new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        if (resumePreview && !matchMedia('(prefers-reduced-motion: reduce)').matches)
+          samplePreview.play().catch(() => {});
+      } else if (!samplePreview.paused) {
+        samplePreview.pause();
+        resumePreview = true;
+      } else if (samplePreview.currentTime > 0) {
+        resumePreview = false;
+      }
+    }).observe(samplePreview);
+  }
+
   function loadDataSample(sceneName) {
     var video = document.getElementById('data-sample-video');
     if (video) {
-      video.src = 'static/videos/datasample/' + sceneName + '.mp4';
+      video.src = 'static/videos/datasample/' + sceneName + '.mp4' + (sceneName === 'waymo_5346_5366' ? '?v=3' : '');
       video.load();
       video.play().catch(function () {});
     }

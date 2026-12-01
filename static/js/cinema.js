@@ -5,32 +5,18 @@
   });
   const film = $('#hero-film');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  const scenes = [
-    {title:'Living Room', clip:'living-room-nav', version:'11'},
-    {title:'Vintage House', clip:'vintage-house-nav', version:'13'},
-    {title:'City Street', clip:'waymo-nav', version:'6'}
-  ];
-  const bar = $('.scene-switcher'), stops = $('.scene-stops');
+  const hero = $('#top');
+  const bar = $('.scene-switcher');
+  const tabs = Array.from(bar.querySelectorAll('.scene-stop'));
   let [current, next] = film.querySelectorAll('video');
   let active = 0, wanted = 0, visible = false, fading = false, tick = 0;
   let dissolve = null;
   const fadeMs = 360;
-  const tabs = scenes.map(({title}, i) => {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'scene-stop';
-    button.setAttribute('aria-controls', film.id);
-    button.innerHTML = '<span class="scene-track" aria-hidden="true"><i></i></span><span class="scene-num"></span><span class="scene-name"></span>';
-    button.querySelector('.scene-num').textContent = String(i + 1).padStart(2, '0');
-    button.querySelector('.scene-name').textContent = title;
-    button.addEventListener('click', () => select(i));
-    stops.append(button);
-    return button;
-  });
-  const allowed = () => !reduce.matches && !navigator.connection?.saveData && visible && !document.hidden;
+  tabs.forEach((button, i) => button.addEventListener('click', () => select(i)));
+  const allowed = () => !reduce.matches && !navigator.connection?.saveData && visible && !document.hidden && !hero.classList.contains('preparing');
   function loadScene(video, index) {
     if (video.dataset.scene === String(index)) return;
-    const {clip, version} = scenes[index];
+    const {clip, version} = tabs[index].dataset;
     video.dataset.scene = index;
     video.preload = navigator.connection?.saveData ? 'metadata' : 'auto';
     video.src = 'static/videos/' + clip + '.mp4' + (version ? '?v=' + encodeURIComponent(version) : '');
@@ -40,6 +26,7 @@
     if (allowed() && video.paused && !video.ended) video.play().catch(() => {});
   }
   function sync() {
+    if (visible && !current.hasAttribute('src')) loadScene(current, active);
     if (dissolve) {
       if (visible && !document.hidden) dissolve.play();
       else dissolve.pause();
@@ -49,7 +36,7 @@
     if (wanted !== active || fading) play(next);
   }
   function select(index) {
-    wanted = (index + scenes.length) % scenes.length;
+    wanted = (index + tabs.length) % tabs.length;
     tabs.forEach((tab, i) => {
       tab.setAttribute('aria-pressed', String(i === wanted));
       tab.style.setProperty('--progress', i < wanted ? '1' : '0');
@@ -60,7 +47,7 @@
     if (fading) return;
     if (wanted === active) {
       next.pause();
-      if (allowed()) loadScene(next, (active + 1) % scenes.length);
+      if (allowed()) loadScene(next, (active + 1) % tabs.length);
       return;
     }
     loadScene(next, wanted);
@@ -103,7 +90,10 @@
     if (!current.paused && !current.ended) tick = requestAnimationFrame(paint);
   }
   for (const video of [current, next]) {
-    video.addEventListener('loadeddata', () => { if (video === next) reveal(); });
+    video.addEventListener('loadeddata', () => {
+      if (video === current) video.classList.add('is-current');
+      else reveal();
+    });
     video.addEventListener('playing', () => { if (video === next) reveal(); else paint(); });
     video.addEventListener('ended', () => {
       if (video === current && wanted === active && !fading) select(active + 1);
@@ -131,11 +121,19 @@
   document.addEventListener('visibilitychange',sync);
   window.addEventListener('pageshow',sync);
   document.addEventListener('click',sync);
-  current.classList.add('is-current');
-  loadScene(current, 0);
   select(0);
   sync();
-  bar.hidden = false;
+  // The opening poster is frame zero. Reveal the whole composition once its small
+  // images are decoded; a slow or unavailable MP4 never blocks the entrance.
+  function showOpening() {
+    if (!hero.classList.contains('preparing')) return;
+    clearTimeout(openingDeadline);
+    hero.classList.remove('preparing');
+    if (!reduce.matches) hero.animate([{opacity:0}, {opacity:1}], {duration:550, easing:'ease-out'});
+    sync();
+  }
+  const openingDeadline = setTimeout(showOpening, 4500);
+  Promise.allSettled(Array.from(hero.querySelectorAll('img'), img => img.decode())).then(showOpening);
 
   const reconFilms = [...document.querySelectorAll('#reconstruction-films .screen')];
   const pager = $('.film-pager');
@@ -204,16 +202,9 @@
 })();
 
 (() => {
-  function normalizeViewerLink() {
-    if (location.hash === '#pc-compare') history.replaceState(history.state, '', '#interactive-viewer');
-  }
-  normalizeViewerLink();
-  window.addEventListener('hashchange', normalizeViewerLink);
   const targets = document.querySelectorAll([
-    '.theatre-head', '.film-pager', '.reconstruction-films',
-    'main > .section > .container > :not(.mv-block)',
-    '#interactive-viewer .mv-panel', '#interactive-viewer .mv-layout', '#interactive-viewer .mv-note',
-    '#interactive-viewer .cmp-row'
+    '.theatre-head', '.film-tools', '.reconstruction-films',
+    '#home > .section > .container > :not(.mv-block)'
   ].join(','));
   const native = CSS.supports('animation-timeline: view()') &&
     CSS.supports('animation-range: entry 0px entry 28vh');
