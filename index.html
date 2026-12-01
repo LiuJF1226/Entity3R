@@ -1017,23 +1017,23 @@
     <ul class="highlight-grid">
       <li class="highlight-card hover-lift">
         <img class="highlight-icon" src="static/images/highlights/entity.svg" width="48" height="48" alt="">
-        <h3>Class-agnostic 3D/4D entity understanding</h3>
-        <p>We present Entity3R, an end-to-end geometric foundation model that jointly predicts camera poses, depth, and class-agnostic entity masks. It fuses global scene context from a low-resolution geometry transformer with fine-grained features from a per-frame high-resolution (HR) branch. Learned global object queries then decode masks that stay consistent across views and time without clustering.</p>
+        <h3>Class-agnostic 3D/4D Entity Understanding</h3>
+        <p>Entity3R is an end-to-end geometric foundation model that jointly predicts camera poses, depths, and class-agnostic 3D/4D entity masks. By introducing a high-resolution branch, it enables fine-grained geometric reconstruction and entity segmentation, using learnable global object queries to decode view- and time-consistent masks without clustering.</p>
       </li>
       <li class="highlight-card hover-lift">
         <img class="highlight-icon" src="static/images/highlights/chunks.svg" width="48" height="48" alt="">
-        <h3>Chunkwise object decoding for long sequences</h3>
-        <p>At inference, the decoder reuses its object queries in each chunk and matches entity IDs across chunks. This recovers more entities than a single pass can cover and extends the tested sequence length from <strong>400 to 1,200 frames</strong> on a 96 GB H20 GPU without retraining.</p>
+        <h3>Chunk-wise Object Decoding for Long Seqs.</h3>
+        <p>At inference, our training-free chunk-wise decoding reuses object queries per chunk and matches entity IDs across chunks through pooled instance features. This can handle more entities beyond the query budget and scales maximum sequence length from 400 to 1,200 frames on a 96 GB H20 GPU.</p>
       </li>
       <li class="highlight-card hover-lift">
         <img class="highlight-icon" src="static/images/highlights/world.svg" width="48" height="48" alt="">
-        <h3>EntityWorld dataset</h3>
-        <p>EntityWorld combines existing geometry datasets with newly captured footage from photorealistic games. It brings together <strong>360K sequences</strong> and <strong>84.8M frames</strong> with camera, depth, and class-agnostic mask annotations. An automatic pipeline generates and tracks entity masks where labels are unavailable.</p>
+        <h3>EntityWorld Dataset</h3>
+        <p>EntityWorld combines public geometry datasets with newly captured photorealistic game footage into 360K sequences and 84.8M frames with camera, depth, and entity annotations. When ground-truth mask labels are unavailable, an automatic mask annotation pipeline generates 3D/4D-consistent entity masks at scale.</p>
       </li>
       <li class="highlight-card hover-lift">
         <img class="highlight-icon" src="static/images/highlights/target.svg" width="48" height="48" alt="">
-        <h3>State of the art performance</h3>
-        <p>Entity3R leads all reported video entity and panoptic segmentation metrics in our comparisons, including <strong>78.9 J &amp; F on DAVIS</strong>. It remains competitive with leading geometry models on camera pose, video depth, and point map estimation.</p>
+        <h3>State-of-the-art Performance</h3>
+        <p>Entity3R achieves state-of-the-art results across video entity and panoptic segmentation benchmarks. Meanwhile, it remains competitive with leading geometric foundation models on camera pose, video depth, and point map estimation tasks.</p>
       </li>
     </ul>
   </div>
