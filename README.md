@@ -3,6 +3,7 @@
 </p>
 
 <h1 align="center">Entity3R: An End-to-End Entity-Aware Geometric Foundation Model</h1>
+<h3 align="center"> ICLR 2027 </h3>
 
 <p align="center">
   <a href="https://liujf1226.github.io/">Jinfeng Liu</a><sup>1,3</sup>,
