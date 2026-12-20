@@ -60,7 +60,7 @@
 .film-pager[hidden],.screen[hidden] {display:none}
 /* Scale the opening composition independently of the article's reading width. */
 @media (min-width:1320px) {
- .motion-body.wrap {width:90%;max-width:none}
+ .motion-body.wrap {width:96%;max-width:none}
  .motion-copy {width:clamp(580px,43vw,1080px)}
  .motion #project-title {width:clamp(350px,26vw,680px);margin-top:0}
  .motion .paper-title {font-size:clamp(27px,2.1vw,56px);max-width:31ch;
